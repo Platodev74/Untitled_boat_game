@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://bffcyb2clqwow"]
+
+[ext_resource type="Script" path="res://scripts/boat.gd" id="1_2yvi6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pjnma"]
+radius = 20.0
+height = 120.0
+
+[node name="Boat" type="CharacterBody2D"]
+script = ExtResource("1_2yvi6")
+
+[node name="sprite" type="AnimatedSprite2D" parent="."]
+visible = false
+texture_filter = 1
+
+[node name="shape" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-61, -18, 62, -18, 62, 23, -61, 23)
+
+[node name="boat_area" type="Area2D" parent="."]
+
+[node name="boat_collision" type="CollisionShape2D" parent="boat_area"]
+position = Vector2(0, 2)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_pjnma")

@@ -1,4 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://bcl706rw66blm"]
+[gd_scene load_steps=3 format=3 uid="uid://bcl706rw66blm"]
+
+[ext_resource type="PackedScene" uid="uid://bffcyb2clqwow" path="res://Scenes/boat.tscn" id="1_k2pmg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uqn43"]
 size = Vector2(199, 117)
@@ -18,3 +20,8 @@ polygon = PackedVector2Array(-77, 0, 122, 0, 122, 117, -77, 117)
 position = Vector2(-0.297891, 3.1117)
 scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_uqn43")
+
+[node name="Boat" parent="." instance=ExtResource("1_k2pmg")]
+position = Vector2(1, -42)
+
+[node name="Camera" type="Camera2D" parent="."]
