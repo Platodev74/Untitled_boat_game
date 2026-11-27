@@ -8,20 +8,20 @@ size = Vector2(199, 117)
 [node name="World" type="Node2D"]
 
 [node name="Water" type="Polygon2D" parent="."]
+z_index = 1
 position = Vector2(-9.09495e-13, 89)
 scale = Vector2(3.35678, 1.60684)
 color = Color(0, 1, 1, 1)
 offset = Vector2(-22.7979, -55.3883)
 polygon = PackedVector2Array(-77, 0, 122, 0, 122, 117, -77, 117)
 
-[node name="water_area" type="Area2D" parent="Water"]
+[node name="water_area" type="Area2D" parent="Water" groups=["water"]]
 
 [node name="water_collision" type="CollisionShape2D" parent="Water/water_area"]
 position = Vector2(-0.297891, 3.1117)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_uqn43")
 
 [node name="Boat" parent="." instance=ExtResource("1_k2pmg")]
-position = Vector2(1, -42)
+position = Vector2(1, -42.245)
 
 [node name="Camera" type="Camera2D" parent="."]
