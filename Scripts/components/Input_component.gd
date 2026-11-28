@@ -13,7 +13,7 @@ var left:= false
 
 func update() -> void:
 	move_dir = Input.get_axis("left","right")
-	boost_pressed = Input.is_action_just_pressed("boost")
+	boost_pressed = Input.is_action_pressed("boost")
 	boost_released = Input.is_action_just_released("boost")
 	right = Input.is_action_just_pressed("right")
 	left = Input.is_action_just_pressed("left")

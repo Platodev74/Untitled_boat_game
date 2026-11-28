@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 
 func _physics_process(delta: float) -> void:
 	input_component.update()
-	movement_component.update(delta,input_component.boost_pressed,input_component.move_dir,input_component.last_dir)
+	movement_component.update(delta,input_component.boost_pressed,input_component.boost_released,input_component.move_dir,input_component.last_dir)
 
 func _on_boat_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("water"):
