@@ -11,49 +11,50 @@ var linear_damp : Vector2
 var angular_damp := 1
 
 
-func update(delta: float,boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
+func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
 	if body == null or input_cmoponent == null:
 		print("not BODY or INPUT_COMPONENT")
 		return
-	if body.submerge:
+	
+	if body.floater_3:
 		linear_damp = Vector2(0.05,0.05)
 	else :
 		linear_damp = Vector2(0.025,0.025)
+	
+	
 	if boost_released:
 		apply_boost(delta,boost_released,faced)
 	
 	# Apply gravity
-	body.velocity += body.get_gravity() * delta
+	body.velocity += body.get_gravity() * delta * Global.time_scale * Global.time_scale
 	
 	# Move
-	body.velocity.x += direction * speed * 2 * float(body.submerge) * delta
-	body.velocity.y -= float(body.submerge) * body.get_gravity().y * pow(abs(body.Floater_3.global_position.y/10),1) * delta
+	body.velocity.x += direction * speed * 2 * float(body.floater_3) * delta * Global.time_scale
+	body.velocity.y -= float(body.floater_3) * body.get_gravity().y * pow(abs(body.Floater_3.global_position.y/10),1) * delta * Global.time_scale
 	
 	# Rotate
-	if boost_pressed == false:
-		body.rotate(-direction * rotate_factor * delta)
-	else :
-		body.rotate(-direction * rotate_factor * 0.5 * delta)
+	body.rotate(-direction * rotate_factor * pow(Global.time_scale,0.3) * delta)
 	
 	# Amortiguate velocity
-	body.velocity.x += -sign(body.velocity.x) * abs(body.velocity.x) * linear_damp.x
-	body.velocity.y += -sign(body.velocity.y) * abs(body.velocity.y) * linear_damp.y
-	body.velocity.x = sign(body.velocity.x) * clamp(abs(body.velocity.x), 0, 50000)
-	body.velocity.y = sign(body.velocity.y) * clamp(abs(body.velocity.y), 0, 50000)
+	body.velocity.x += -sign(body.velocity.x) * abs(body.velocity.x) * linear_damp.x * Global.time_scale
+	body.velocity.y += (-sign(body.velocity.y) * abs(body.velocity.y) * linear_damp.y + 2 * float(body.floater_3) / Global.time_scale) * Global.time_scale
+	body.velocity.x = sign(body.velocity.x) * clamp(abs(body.velocity.x), 0, 50000 * Global.time_scale)
+	body.velocity.y = sign(body.velocity.y) * clamp(abs(body.velocity.y), 0, 50000 * Global.time_scale)
 	
 	# Amortiguate rotation
-	body.rotation = move_toward(body.rotation, 0, float(body.submerge) * angular_damp * (abs(body.rotation*5)) * delta)
+	body.rotation = move_toward(body.rotation, 0, float(body.floater_3) * angular_damp * (abs(body.rotation*5)) * Global.time_scale * delta)
 	
-	if boost_pressed:
-		body.velocity *= 0.7
+	if boost_just_pressed:
+		body.velocity *= Global.time_scale
+	
 	# MOVE FUNCTION
 	body.move_and_slide()
 
 # Boost
 func apply_boost(delta,boosting:bool,faced:float) -> void:
 	print("D")
-	body.velocity.x = cos(body.rotation) * float(boosting) * faced * 2000
-	body.velocity.y = sin(body.rotation) * float(boosting) * faced * 2000
+	body.velocity.x = cos(body.rotation) * faced * 2000
+	body.velocity.y = sin(body.rotation) * faced * 2000
 	print(Vector2(cos(body.rotation),sin(body.rotation)))
 	print(body.velocity.normalized())
 # Collision

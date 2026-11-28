@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://bffcyb2clqwow"]
+[gd_scene load_steps=34 format=3 uid="uid://bffcyb2clqwow"]
 
 [ext_resource type="Script" path="res://Scripts/boat.gd" id="1_2yvi6"]
 [ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://Scripts/components/Target_component.gd" id="5_ckj4u"]
 [ext_resource type="Script" path="res://Scripts/components/direction_component.gd" id="6_va8sw"]
 [ext_resource type="Shader" path="res://Shaders/camera.gdshader" id="7_146tp"]
+[ext_resource type="Script" path="res://Scripts/camera.gd" id="7_dg4y5"]
 [ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="8_w72bd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
@@ -122,7 +123,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"turn_left",
-"speed": 20.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -154,7 +155,7 @@ animations = [{
 }],
 "loop": false,
 "name": &"turn_right",
-"speed": 20.0
+"speed": 30.0
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pjnma"]
@@ -171,30 +172,38 @@ height = 116.0
 script = ExtResource("1_2yvi6")
 
 [node name="AnimationComponent" type="Node" parent="." node_paths=PackedStringArray("body", "sprite")]
+unique_name_in_owner = true
 script = ExtResource("2_rjekg")
 body = NodePath("..")
 sprite = NodePath("../Sprite")
 
 [node name="InputComponent" type="Node" parent="." node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
 script = ExtResource("3_5m5w5")
 body = NodePath("..")
 
 [node name="MovementComponent" type="Node" parent="." node_paths=PackedStringArray("body", "input_cmoponent")]
+unique_name_in_owner = true
 script = ExtResource("4_djih3")
 body = NodePath("..")
 input_cmoponent = NodePath("../InputComponent")
 rotate_factor = 1.5
 
 [node name="TargetComponent" type="Node2D" parent="." node_paths=PackedStringArray("body")]
+unique_name_in_owner = true
 script = ExtResource("5_ckj4u")
 body = NodePath("..")
 
+[node name="Camera" type="Camera2D" parent="TargetComponent" node_paths=PackedStringArray("target", "boat")]
+script = ExtResource("7_dg4y5")
+target = NodePath("..")
+boat = NodePath("../..")
+
 [node name="DirectionComponent" type="Node2D" parent="." node_paths=PackedStringArray("body", "movement_component")]
+unique_name_in_owner = true
 script = ExtResource("6_va8sw")
 body = NodePath("..")
 movement_component = NodePath("../MovementComponent")
-
-[node name="Camera" type="Camera2D" parent="."]
 
 [node name="Shader" type="CanvasLayer" parent="."]
 
@@ -263,6 +272,7 @@ position = Vector2(0.815, -7.95)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_kfept")
 
+[connection signal="animation_finished" from="Sprite" to="AnimationComponent" method="_on_sprite_animation_finished"]
 [connection signal="area_entered" from="Boat_area" to="." method="_on_boat_area_area_entered"]
 [connection signal="area_exited" from="Boat_area" to="." method="_on_boat_area_area_exited"]
 [connection signal="area_entered" from="Floater_1" to="." method="_on_floater_1_area_entered"]
