@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://bffcyb2clqwow"]
+[gd_scene load_steps=32 format=3 uid="uid://bffcyb2clqwow"]
 
 [ext_resource type="Script" path="res://Scripts/boat.gd" id="1_2yvi6"]
 [ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
@@ -7,6 +7,16 @@
 [ext_resource type="Script" path="res://Scripts/components/Movement_component.gd" id="4_djih3"]
 [ext_resource type="Script" path="res://Scripts/components/Target_component.gd" id="5_ckj4u"]
 [ext_resource type="Script" path="res://Scripts/components/direction_component.gd" id="6_va8sw"]
+[ext_resource type="Shader" path="res://Shaders/camera.gdshader" id="7_146tp"]
+[ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="8_w72bd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
+shader = ExtResource("7_146tp")
+shader_parameter/pixel_size = 1.8
+shader_parameter/bar_count = 300.0
+shader_parameter/bar_opacity = 0.45
+shader_parameter/saturation = 1.6
+shader_parameter/lightness = 1.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tecsj"]
 atlas = ExtResource("2_f3cgj")
@@ -182,6 +192,25 @@ movement_component = NodePath("../MovementComponent")
 
 [node name="Camera" type="Camera2D" parent="."]
 
+[node name="Shader" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="Shader"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="shader_texture" type="ColorRect" parent="Shader/Control"]
+material = SubResource("ShaderMaterial_nt2xy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 position = Vector2(0, -16.29)
@@ -220,6 +249,10 @@ position = Vector2(0, 13)
 
 [node name="floater_3" type="CollisionShape2D" parent="Floater_3"]
 shape = SubResource("CircleShape2D_kk1ln")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+blend_mode = 2
+texture = ExtResource("8_w72bd")
 
 [connection signal="area_entered" from="Boat_area" to="." method="_on_boat_area_area_entered"]
 [connection signal="area_exited" from="Boat_area" to="." method="_on_boat_area_area_exited"]
