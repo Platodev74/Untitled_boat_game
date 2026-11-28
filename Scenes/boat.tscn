@@ -148,7 +148,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pjnma"]
-radius = 20.0
+radius = 15.0
 height = 120.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_kk1ln"]
@@ -159,15 +159,17 @@ script = ExtResource("1_2yvi6")
 [node name="AnimationComponent" type="Node" parent="." node_paths=PackedStringArray("body", "sprite")]
 script = ExtResource("2_rjekg")
 body = NodePath("..")
-sprite = NodePath("../sprite")
+sprite = NodePath("../Sprite")
 
-[node name="InputComponent" type="Node" parent="."]
+[node name="InputComponent" type="Node" parent="." node_paths=PackedStringArray("body")]
 script = ExtResource("3_5m5w5")
+body = NodePath("..")
 
 [node name="MovementComponent" type="Node" parent="." node_paths=PackedStringArray("body", "input_cmoponent")]
 script = ExtResource("4_djih3")
 body = NodePath("..")
 input_cmoponent = NodePath("../InputComponent")
+rotate_factor = 1.5
 
 [node name="TargetComponent" type="Node2D" parent="." node_paths=PackedStringArray("body")]
 script = ExtResource("5_ckj4u")
@@ -178,22 +180,23 @@ script = ExtResource("6_va8sw")
 body = NodePath("..")
 movement_component = NodePath("../MovementComponent")
 
-[node name="sprite" type="AnimatedSprite2D" parent="."]
+[node name="Camera" type="Camera2D" parent="."]
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
 position = Vector2(0, -16.29)
 scale = Vector2(2.13, 2.13)
 sprite_frames = SubResource("SpriteFrames_uhdmr")
 animation = &"turn_left"
 
-[node name="shape" type="Polygon2D" parent="."]
+[node name="Shape" type="Polygon2D" parent="."]
 visible = false
 polygon = PackedVector2Array(-61, -18, 62, -18, 62, 23, -61, 23)
 
 [node name="Boat_area" type="Area2D" parent="."]
-visible = false
 
 [node name="boat_collision" type="CollisionShape2D" parent="Boat_area"]
-position = Vector2(0, 2)
+position = Vector2(1, -8)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_pjnma")
 

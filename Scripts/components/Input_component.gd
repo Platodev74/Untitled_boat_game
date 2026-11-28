@@ -1,5 +1,7 @@
 class_name InputComponent extends Node
 
+@export var body: CharacterBody2D
+
 var move_dir:= 0.0
 var boost_pressed: bool
 var boost_released: bool
@@ -16,5 +18,5 @@ func update() -> void:
 	right = Input.is_action_just_pressed("right")
 	left = Input.is_action_just_pressed("left")
 	
-	if move_dir != 0:
+	if move_dir != 0 and body.submerge:
 		last_dir = move_dir
