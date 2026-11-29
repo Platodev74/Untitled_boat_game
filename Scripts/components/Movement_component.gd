@@ -53,13 +53,16 @@ func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_releas
 # Boost
 func apply_boost(delta,boosting:bool,faced:float) -> void:
 	print("D")
-	body.velocity.x = cos(body.rotation) * faced * 2000
-	body.velocity.y = sin(body.rotation) * faced * 2000
-	print(Vector2(cos(body.rotation),sin(body.rotation)))
-	print(body.velocity.normalized())
+	body.velocity.x = cos(body.rotation) * faced * 4000
+	body.velocity.y = sin(body.rotation) * faced * 4000
+	body.timer.start()
 # Collision
 func wall_collision(force: Vector2) -> void:
 	pass
 
 func ennemy_collision(force: Vector2) -> void:
 	pass
+
+
+func _on_timer_timeout() -> void:
+	print("B")

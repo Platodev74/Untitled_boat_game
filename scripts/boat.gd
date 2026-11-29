@@ -10,6 +10,7 @@ extends CharacterBody2D
 @onready var Floater_1: Area2D = %Floater_1
 @onready var Floater_2: Area2D = %Floater_2
 @onready var Floater_3: Area2D = %Floater_3
+@onready var timer: Timer = %Timer
 
 var submerge:bool
 var floater_1: bool

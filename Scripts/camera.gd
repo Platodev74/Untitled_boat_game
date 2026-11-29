@@ -10,5 +10,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	zoom.x = lerp(zoom.x,clamp(abs(1/(boat.velocity.length()/(300 * Global.time_scale))),0.025,1.0),delta)
+	zoom.x = lerp(zoom.x,clamp(abs(1/(boat.velocity.length()/(700 * pow(Global.time_scale,1.5)/global_position.y))),0.5,1.75),delta)
 	zoom.y = zoom.x

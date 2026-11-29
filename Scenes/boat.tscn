@@ -13,11 +13,11 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
 shader = ExtResource("7_146tp")
-shader_parameter/pixel_size = 1.8
-shader_parameter/bar_count = 300.0
-shader_parameter/bar_opacity = 0.45
-shader_parameter/saturation = 1.6
-shader_parameter/lightness = 1.0
+shader_parameter/pixel_size = 2.4
+shader_parameter/bar_count = 310.0
+shader_parameter/bar_opacity = 0.25
+shader_parameter/saturation = 1.85
+shader_parameter/lightness = 0.85
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tecsj"]
 atlas = ExtResource("2_f3cgj")
@@ -205,6 +205,11 @@ script = ExtResource("6_va8sw")
 body = NodePath("..")
 movement_component = NodePath("../MovementComponent")
 
+[node name="Timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.3
+one_shot = true
+
 [node name="Shader" type="CanvasLayer" parent="."]
 
 [node name="Control" type="Control" parent="Shader"]
@@ -230,10 +235,6 @@ position = Vector2(0, -16.29)
 scale = Vector2(2.13, 2.13)
 sprite_frames = SubResource("SpriteFrames_uhdmr")
 animation = &"turn_left"
-
-[node name="Shape" type="Polygon2D" parent="."]
-visible = false
-polygon = PackedVector2Array(-61, -18, 62, -18, 62, 23, -61, 23)
 
 [node name="Boat_area" type="Area2D" parent="."]
 
@@ -272,6 +273,7 @@ position = Vector2(0.815, -7.95)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_kfept")
 
+[connection signal="timeout" from="Timer" to="MovementComponent" method="_on_timer_timeout"]
 [connection signal="animation_finished" from="Sprite" to="AnimationComponent" method="_on_sprite_animation_finished"]
 [connection signal="area_entered" from="Boat_area" to="." method="_on_boat_area_area_entered"]
 [connection signal="area_exited" from="Boat_area" to="." method="_on_boat_area_area_exited"]
