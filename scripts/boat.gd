@@ -6,14 +6,16 @@ extends CharacterBody2D
 @onready var target_component: TargetComponent = $TargetComponent
 @onready var direction_component: DirectionComponent = $DirectionComponent
 @onready var animation_component: AnimationComponent = $AnimationComponent
+@onready var audio_component: AudioComponent = %AudioComponent
 
 @onready var Floater_1: Area2D = %Floater_1
 @onready var Floater_2: Area2D = %Floater_2
 @onready var Floater_3: Area2D = %Floater_3
-@onready var timer: Timer = %Timer
+@onready var boost_time: Timer = %Boost_time
 @onready var water_particles: CPUParticles2D = %Water_particles
 @onready var collision_particles: CPUParticles2D = %Collision_particles
 @onready var boost_particles: CPUParticles2D = %Boost_particles
+@onready var boost_sfx: AudioStreamPlayer = %Boost_sfx
 
 var submerge:bool
 var floater_1: bool
@@ -29,6 +31,8 @@ func _physics_process(delta: float) -> void:
 	direction_component.read_direction()
 	movement_component.update(delta,input_component.boost_just_pressed, input_component.boost_pressed,input_component.boost_released,input_component.move_dir,input_component.last_dir)
 	target_component.move_camera(input_component.last_dir,delta)
+	if input_component.boost_released:
+		audio_component.play_sound(boost_sfx)
 
 func _on_boat_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("water"):
