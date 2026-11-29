@@ -24,6 +24,7 @@ Global="*res://Scripts/Global_variables.gd"
 
 floater=""
 water=""
+walls=""
 
 [input]
 

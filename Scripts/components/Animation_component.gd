@@ -17,6 +17,13 @@ func animate_sprite(submerge:bool,move_dir) -> void:
 		last_known_dir = 1
 		sprite.play("turn_left")
 
-
 func _on_sprite_animation_finished() -> void:
 	posible = true
+
+func particles() -> void:
+	var water = body.water_particles
+	water.position.x = -body.velocity.x/abs(body.velocity.x) * 61
+	water.emitting = body.submerge
+	water.scale_amount_max = clamp(abs(body.velocity.x) * 0.1, 0, 55)
+	water.initial_velocity_min = clamp(abs(body.velocity.x) * 0.1, 0, 676)
+	

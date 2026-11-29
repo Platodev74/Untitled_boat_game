@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://bffcyb2clqwow"]
+[gd_scene load_steps=39 format=3 uid="uid://bffcyb2clqwow"]
 
 [ext_resource type="Script" path="res://Scripts/boat.gd" id="1_2yvi6"]
 [ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://Scripts/components/direction_component.gd" id="6_va8sw"]
 [ext_resource type="Shader" path="res://Shaders/camera.gdshader" id="7_146tp"]
 [ext_resource type="Script" path="res://Scripts/camera.gd" id="7_dg4y5"]
+[ext_resource type="Texture2D" uid="uid://ceklp560p2nli" path="res://icon.svg" id="8_5dqy6"]
 [ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="8_w72bd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
@@ -168,6 +169,22 @@ height = 120.0
 radius = 13.595
 height = 116.0
 
+[sub_resource type="Curve" id="Curve_lm1k4"]
+max_value = 100.0
+_data = [Vector2(0, 100), 0.0, 0.0, 0, 0, Vector2(0.41573, 51.6484), -143.443, -143.443, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_qnn35"]
+_data = [Vector2(0, 0.615385), 0.0, 0.0, 0, 0, Vector2(0.606742, 0.56044), -3.78983, -3.78983, 0, 0, Vector2(1, 0), 0.209576, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_xmllk"]
+offsets = PackedFloat32Array(0, 0.36)
+colors = PackedColorArray(0, 0.745333, 0.86, 1, 0.97, 0.99, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_i25nt"]
+colors = PackedColorArray(0.441, 0.9261, 0.98, 1, 1, 1, 1, 1)
+
 [node name="Boat" type="CharacterBody2D"]
 script = ExtResource("1_2yvi6")
 
@@ -204,6 +221,10 @@ unique_name_in_owner = true
 script = ExtResource("6_va8sw")
 body = NodePath("..")
 movement_component = NodePath("../MovementComponent")
+
+[node name="Sprite2D" type="Sprite2D" parent="DirectionComponent"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_5dqy6")
 
 [node name="Timer" type="Timer" parent="."]
 unique_name_in_owner = true
@@ -267,16 +288,41 @@ shape = SubResource("CircleShape2D_kk1ln")
 [node name="PointLight2D" type="PointLight2D" parent="."]
 blend_mode = 2
 texture = ExtResource("8_w72bd")
+texture_scale = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0.815, -7.95)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_kfept")
 
+[node name="Water_particles" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(-61, 0)
+rotation = 1.628
+amount = 33
+randomness = 1.0
+lifetime_randomness = 1.0
+particle_flag_align_y = true
+direction = Vector2(-1, 0)
+spread = 32.56
+gravity = Vector2(0, 900)
+initial_velocity_min = 494.9
+initial_velocity_max = 676.72
+damping_curve = SubResource("Curve_lm1k4")
+angle_min = 232.7
+angle_max = 232.7
+scale_amount_min = 0.0
+scale_amount_max = 55.48
+scale_amount_curve = SubResource("Curve_qnn35")
+color = Color(0, 0.9, 1, 1)
+color_ramp = SubResource("Gradient_xmllk")
+color_initial_ramp = SubResource("Gradient_i25nt")
+
 [connection signal="timeout" from="Timer" to="MovementComponent" method="_on_timer_timeout"]
 [connection signal="animation_finished" from="Sprite" to="AnimationComponent" method="_on_sprite_animation_finished"]
 [connection signal="area_entered" from="Boat_area" to="." method="_on_boat_area_area_entered"]
 [connection signal="area_exited" from="Boat_area" to="." method="_on_boat_area_area_exited"]
+[connection signal="body_entered" from="Boat_area" to="." method="_on_boat_area_body_entered"]
 [connection signal="area_entered" from="Floater_1" to="." method="_on_floater_1_area_entered"]
 [connection signal="area_exited" from="Floater_1" to="." method="_on_floater_1_area_exited"]
 [connection signal="area_entered" from="Floater_2" to="." method="_on_floater_2_area_entered"]

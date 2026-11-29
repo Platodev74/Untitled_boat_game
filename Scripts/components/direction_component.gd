@@ -5,11 +5,11 @@ class_name DirectionComponent extends Node2D
 @export var movement_component: MovementComponent
 
 func read_direction() -> void:
-	global_position = body.global_position + body.linear_velocity.normalized()*100
+	global_position = body.global_position + body.velocity.normalized()*100
 
 func wall_collision() -> void:
-	collision_particles.emitting = true
-	movement_component.wall_collision((body.global_position - global_position) * clamp(body.linear_velocity.length()*20,100,2000))
+	#collision_particles.emitting = true
+	movement_component.wall_collision(-global_position+body.global_position)
 
 func ennemy_collision() -> void:
 	collision_particles.emitting = true

@@ -2,6 +2,7 @@ class_name MovementComponent extends Node
 
 @export var body: CharacterBody2D
 @export var input_cmoponent: InputComponent
+@export var direction_component: DirectionComponent
 
 @export var speed := 1000.0
 @export var boost_force := 0
@@ -58,7 +59,7 @@ func apply_boost(delta,boosting:bool,faced:float) -> void:
 	body.timer.start()
 # Collision
 func wall_collision(force: Vector2) -> void:
-	pass
+	body.velocity = force * clamp(body.velocity.length()*0.5, 0, 10)
 
 func ennemy_collision(force: Vector2) -> void:
 	pass

@@ -11,6 +11,7 @@ extends CharacterBody2D
 @onready var Floater_2: Area2D = %Floater_2
 @onready var Floater_3: Area2D = %Floater_3
 @onready var timer: Timer = %Timer
+@onready var water_particles: CPUParticles2D = %Water_particles
 
 var submerge:bool
 var floater_1: bool
@@ -19,9 +20,11 @@ var floater_3: bool
 
 func _process(delta: float) -> void:
 	animation_component.animate_sprite(submerge,input_component.move_dir)
+	animation_component.particles()
 
 func _physics_process(delta: float) -> void:
 	input_component.update()
+	direction_component.read_direction()
 	movement_component.update(delta,input_component.boost_just_pressed, input_component.boost_pressed,input_component.boost_released,input_component.move_dir,input_component.last_dir)
 	target_component.move_camera(input_component.last_dir,delta)
 
@@ -56,3 +59,7 @@ func _on_floater_2_area_exited(area: Area2D) -> void:
 func _on_floater_3_area_exited(area: Area2D) -> void:
 	if area.is_in_group("water"):
 		floater_3 = false
+
+func _on_boat_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("walls"):
+		direction_component.wall_collision()
