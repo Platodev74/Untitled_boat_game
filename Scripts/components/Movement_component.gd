@@ -60,6 +60,7 @@ func apply_boost(delta,boosting:bool,faced:float) -> void:
 # Collision
 func wall_collision(force: Vector2) -> void:
 	body.velocity = force * clamp(body.velocity.length()*0.5, 0, 10)
+	body.animation_component.collision_particles()
 
 func ennemy_collision(force: Vector2) -> void:
 	pass

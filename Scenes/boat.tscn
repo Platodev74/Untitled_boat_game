@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://bffcyb2clqwow"]
+[gd_scene load_steps=42 format=3 uid="uid://bffcyb2clqwow"]
 
 [ext_resource type="Script" path="res://Scripts/boat.gd" id="1_2yvi6"]
 [ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
@@ -179,11 +179,25 @@ _data = [Vector2(0, 0.615385), 0.0, 0.0, 0, 0, Vector2(0.606742, 0.56044), -3.78
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_xmllk"]
-offsets = PackedFloat32Array(0, 0.36)
-colors = PackedColorArray(0, 0.745333, 0.86, 1, 0.97, 0.99, 1, 1)
+offsets = PackedFloat32Array(0.486667, 0.726667)
+colors = PackedColorArray(0.0392, 0.91728, 0.98, 1, 1, 1, 1, 1)
 
-[sub_resource type="Gradient" id="Gradient_i25nt"]
-colors = PackedColorArray(0.441, 0.9261, 0.98, 1, 1, 1, 1, 1)
+[sub_resource type="Gradient" id="Gradient_11le2"]
+offsets = PackedFloat32Array(0.573333, 1)
+colors = PackedColorArray(0, 0.766667, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="Curve" id="Curve_jow4e"]
+max_value = 100.0
+_data = [Vector2(0, 100), 0.0, 0.0, 0, 0, Vector2(0.41573, 51.6484), -143.443, -143.443, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_dfq6r"]
+_data = [Vector2(0, 0.615385), 0.0, 0.0, 0, 0, Vector2(0.606742, 0.56044), -3.78983, -3.78983, 0, 0, Vector2(1, 0), 0.209576, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_fev5j"]
+offsets = PackedFloat32Array(0.486667, 0.726667)
+colors = PackedColorArray(0.54902, 0.235294, 0.196078, 1, 1, 1, 1, 1)
 
 [node name="Boat" type="CharacterBody2D"]
 script = ExtResource("1_2yvi6")
@@ -223,6 +237,7 @@ body = NodePath("..")
 movement_component = NodePath("../MovementComponent")
 
 [node name="Sprite2D" type="Sprite2D" parent="DirectionComponent"]
+visible = false
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_5dqy6")
 
@@ -316,7 +331,32 @@ scale_amount_max = 55.48
 scale_amount_curve = SubResource("Curve_qnn35")
 color = Color(0, 0.9, 1, 1)
 color_ramp = SubResource("Gradient_xmllk")
-color_initial_ramp = SubResource("Gradient_i25nt")
+color_initial_ramp = SubResource("Gradient_11le2")
+
+[node name="Collision_particles" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+rotation = 1.628
+emitting = false
+amount = 33
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 1.0
+lifetime_randomness = 1.0
+particle_flag_align_y = true
+direction = Vector2(-1, 0)
+spread = 180.0
+gravity = Vector2(0, 900)
+initial_velocity_min = 494.9
+initial_velocity_max = 676.72
+damping_curve = SubResource("Curve_jow4e")
+angle_min = 232.7
+angle_max = 232.7
+scale_amount_min = 0.0
+scale_amount_max = 55.48
+scale_amount_curve = SubResource("Curve_dfq6r")
+color = Color(0.74, 0.321653, 0.2664, 1)
+color_ramp = SubResource("Gradient_fev5j")
 
 [connection signal="timeout" from="Timer" to="MovementComponent" method="_on_timer_timeout"]
 [connection signal="animation_finished" from="Sprite" to="AnimationComponent" method="_on_sprite_animation_finished"]

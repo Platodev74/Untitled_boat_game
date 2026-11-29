@@ -12,6 +12,7 @@ extends CharacterBody2D
 @onready var Floater_3: Area2D = %Floater_3
 @onready var timer: Timer = %Timer
 @onready var water_particles: CPUParticles2D = %Water_particles
+@onready var collision_particles: CPUParticles2D = %Collision_particles
 
 var submerge:bool
 var floater_1: bool
