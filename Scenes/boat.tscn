@@ -1,4 +1,4 @@
-[gd_scene load_steps=42 format=3 uid="uid://bffcyb2clqwow"]
+[gd_scene load_steps=44 format=3 uid="uid://bffcyb2clqwow"]
 
 [ext_resource type="Script" path="res://Scripts/boat.gd" id="1_2yvi6"]
 [ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
@@ -199,6 +199,15 @@ point_count = 3
 offsets = PackedFloat32Array(0.486667, 0.726667)
 colors = PackedColorArray(0.54902, 0.235294, 0.196078, 1, 1, 1, 1, 1)
 
+[sub_resource type="Curve" id="Curve_fs7b5"]
+_data = [Vector2(0, 0), 0.0, 3.14668, 0, 0, Vector2(1, 0), -7.07186, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_1c322"]
+min_value = -1.0
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
 [node name="Boat" type="CharacterBody2D"]
 script = ExtResource("1_2yvi6")
 
@@ -314,6 +323,7 @@ shape = SubResource("CapsuleShape2D_kfept")
 unique_name_in_owner = true
 position = Vector2(-61, 0)
 rotation = 1.628
+emitting = false
 amount = 33
 randomness = 1.0
 lifetime_randomness = 1.0
@@ -357,6 +367,25 @@ scale_amount_max = 55.48
 scale_amount_curve = SubResource("Curve_dfq6r")
 color = Color(0.74, 0.321653, 0.2664, 1)
 color_ramp = SubResource("Gradient_fev5j")
+
+[node name="Boost_particles" type="CPUParticles2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -17)
+emitting = false
+amount = 55
+emission_shape = 1
+emission_sphere_radius = 60.47
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 50.5
+orbit_velocity_min = -0.51
+orbit_velocity_max = 0.92
+scale_amount_min = 0.07
+scale_amount_max = 9.84
+scale_amount_curve = SubResource("Curve_fs7b5")
+hue_variation_min = -0.01
+hue_variation_curve = SubResource("Curve_1c322")
 
 [connection signal="timeout" from="Timer" to="MovementComponent" method="_on_timer_timeout"]
 [connection signal="animation_finished" from="Sprite" to="AnimationComponent" method="_on_sprite_animation_finished"]

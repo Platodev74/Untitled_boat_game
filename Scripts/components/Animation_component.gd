@@ -22,6 +22,7 @@ func _on_sprite_animation_finished() -> void:
 
 func particles() -> void:
 	var water = body.water_particles
+	body.boost_particles.emitting = bool(Global.time_scale-1)
 	
 	# Speed
 	body.collision_particles.speed_scale = Global.time_scale
