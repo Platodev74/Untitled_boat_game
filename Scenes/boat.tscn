@@ -1,4 +1,4 @@
-[gd_scene load_steps=48 format=3 uid="uid://bffcyb2clqwow"]
+[gd_scene load_steps=57 format=3 uid="uid://bffcyb2clqwow"]
 
 [ext_resource type="Script" path="res://Scripts/boat.gd" id="1_2yvi6"]
 [ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
@@ -7,21 +7,49 @@
 [ext_resource type="Script" path="res://Scripts/components/Movement_component.gd" id="4_djih3"]
 [ext_resource type="Script" path="res://Scripts/components/Target_component.gd" id="5_ckj4u"]
 [ext_resource type="Script" path="res://Scripts/components/Audio_component.gd" id="5_v2fnk"]
+[ext_resource type="AudioStream" uid="uid://byvcwd7v1enqv" path="res://Audio/alarm.wav" id="6_4351l"]
 [ext_resource type="Script" path="res://Scripts/components/direction_component.gd" id="6_va8sw"]
 [ext_resource type="Shader" path="res://Shaders/camera.gdshader" id="7_146tp"]
 [ext_resource type="Script" path="res://Scripts/camera.gd" id="7_dg4y5"]
+[ext_resource type="AudioStream" uid="uid://boer66sxqvkmg" path="res://Audio/boost.wav" id="7_wvfln"]
 [ext_resource type="Texture2D" uid="uid://ceklp560p2nli" path="res://icon.svg" id="8_5dqy6"]
 [ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="8_w72bd"]
-[ext_resource type="AudioStream" uid="uid://boer66sxqvkmg" path="res://boost.wav" id="12_r7gns"]
-[ext_resource type="AudioStream" uid="uid://d4dsjdtp1du7r" path="res://boost2.wav" id="13_uwckm"]
+[ext_resource type="AudioStream" uid="uid://bgv04wg7smsij" path="res://Audio/coin.wav" id="9_xoifd"]
+[ext_resource type="AudioStream" uid="uid://b5qfqei83glv0" path="res://Audio/enemy_hit.wav" id="10_txmwn"]
+[ext_resource type="AudioStream" uid="uid://m0u52aj2fgk" path="res://Audio/upgrade.wav" id="11_tik4w"]
+[ext_resource type="AudioStream" uid="uid://dgg6vae0385np" path="res://Audio/wall_hit.wav" id="12_qxi3q"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cvplq"]
+streams_count = 1
+stream_0/stream = ExtResource("6_4351l")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jhomi"]
+streams_count = 1
+stream_0/stream = ExtResource("7_wvfln")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7omq3"]
+streams_count = 1
+stream_0/stream = ExtResource("9_xoifd")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2uafx"]
+streams_count = 1
+stream_0/stream = ExtResource("10_txmwn")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fo4gp"]
+streams_count = 1
+stream_0/stream = ExtResource("11_tik4w")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xd86g"]
+streams_count = 1
+stream_0/stream = ExtResource("12_qxi3q")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
 shader = ExtResource("7_146tp")
 shader_parameter/pixel_size = 2.4
-shader_parameter/bar_count = 310.0
+shader_parameter/bar_count = 800.0
 shader_parameter/bar_opacity = 0.25
-shader_parameter/saturation = 1.85
-shader_parameter/lightness = 0.85
+shader_parameter/saturation = 1.0
+shader_parameter/lightness = 1.05
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tecsj"]
 atlas = ExtResource("2_f3cgj")
@@ -163,14 +191,14 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pjnma"]
-radius = 15.0
-height = 120.0
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_kk1ln"]
+radius = 18.0
+height = 122.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kfept"]
-radius = 13.595
-height = 116.0
+radius = 8.81499
+height = 17.63
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kk1ln"]
 
 [sub_resource type="Curve" id="Curve_lm1k4"]
 max_value = 100.0
@@ -211,13 +239,6 @@ min_value = -1.0
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_btyi7"]
-playback_mode = 1
-random_pitch = 1.1
-streams_count = 2
-stream_0/stream = ExtResource("12_r7gns")
-stream_1/stream = ExtResource("13_uwckm")
-
 [node name="Boat" type="CharacterBody2D"]
 script = ExtResource("1_2yvi6")
 
@@ -242,6 +263,7 @@ rotate_factor = 1.5
 [node name="AudioComponent" type="Node" parent="."]
 unique_name_in_owner = true
 script = ExtResource("5_v2fnk")
+audio_settings = Array[AudioStreamRandomizer]([SubResource("AudioStreamRandomizer_cvplq"), SubResource("AudioStreamRandomizer_jhomi"), SubResource("AudioStreamRandomizer_7omq3"), SubResource("AudioStreamRandomizer_2uafx"), SubResource("AudioStreamRandomizer_fo4gp"), SubResource("AudioStreamRandomizer_xd86g")])
 
 [node name="TargetComponent" type="Node2D" parent="." node_paths=PackedStringArray("body")]
 unique_name_in_owner = true
@@ -260,7 +282,6 @@ body = NodePath("..")
 movement_component = NodePath("../MovementComponent")
 
 [node name="Sprite2D" type="Sprite2D" parent="DirectionComponent"]
-visible = false
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_5dqy6")
 
@@ -302,6 +323,13 @@ position = Vector2(1, -8)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_pjnma")
 
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0.815, -7.95)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_kfept")
+disabled = true
+
 [node name="Floater_1" type="Area2D" parent="." groups=["floater"]]
 unique_name_in_owner = true
 position = Vector2(-51, 10)
@@ -327,11 +355,6 @@ shape = SubResource("CircleShape2D_kk1ln")
 blend_mode = 2
 texture = ExtResource("8_w72bd")
 texture_scale = 3.0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0.815, -7.95)
-rotation = 1.5708
-shape = SubResource("CapsuleShape2D_kfept")
 
 [node name="Water_particles" type="CPUParticles2D" parent="."]
 unique_name_in_owner = true
@@ -401,9 +424,8 @@ scale_amount_curve = SubResource("Curve_fs7b5")
 hue_variation_min = -0.01
 hue_variation_curve = SubResource("Curve_1c322")
 
-[node name="Boost_sfx" type="AudioStreamPlayer" parent="."]
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
 unique_name_in_owner = true
-stream = SubResource("AudioStreamRandomizer_btyi7")
 volume_db = -5.851
 
 [connection signal="timeout" from="Boost_time" to="MovementComponent" method="_on_timer_timeout"]

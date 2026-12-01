@@ -10,6 +10,7 @@ class_name MovementComponent extends Node
 @export var buoyancy_force := 3000
 var linear_damp : Vector2
 var angular_damp := 1
+var can_boost: bool = true
 
 
 func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
@@ -53,20 +54,19 @@ func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_releas
 
 # Boost
 func apply_boost(delta,boosting:bool,faced:float) -> void:
-	print("D")
-	body.velocity.x = cos(body.rotation) * faced * 8000
-	body.velocity.y = sin(body.rotation) * faced * 8000
-	body.boost_time.start()
+	if can_boost:
+		body.velocity.x = cos(body.rotation) * faced * 8000
+		body.velocity.y = sin(body.rotation) * faced * 8000
+		await get_tree().process_frame
+		can_boost = false
+		await get_tree().create_timer(0.3).timeout
+		body.velocity *= 0.1
+		can_boost = true
 
 # Collision
 func wall_collision(force: Vector2) -> void:
-	body.velocity = force * clamp(body.velocity.length()*0.5, 0, 10)
+	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
 	body.animation_component.collision_particles()
 
 func ennemy_collision(force: Vector2) -> void:
 	pass
-
-
-func _on_timer_timeout() -> void:
-	print("B")
-	body.velocity *= 0.1

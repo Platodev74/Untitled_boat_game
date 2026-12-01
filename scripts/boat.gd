@@ -15,12 +15,13 @@ extends CharacterBody2D
 @onready var water_particles: CPUParticles2D = %Water_particles
 @onready var collision_particles: CPUParticles2D = %Collision_particles
 @onready var boost_particles: CPUParticles2D = %Boost_particles
-@onready var boost_sfx: AudioStreamPlayer = %Boost_sfx
+@onready var sfx: AudioStreamPlayer = %Sfx
 
-var submerge:bool
+var submerge: bool
 var floater_1: bool
 var floater_2: bool
 var floater_3: bool
+var cann_boost:= true
 
 func _process(delta: float) -> void:
 	animation_component.animate_sprite(submerge,input_component.move_dir)
@@ -31,8 +32,8 @@ func _physics_process(delta: float) -> void:
 	direction_component.read_direction()
 	movement_component.update(delta,input_component.boost_just_pressed, input_component.boost_pressed,input_component.boost_released,input_component.move_dir,input_component.last_dir)
 	target_component.move_camera(input_component.last_dir,delta)
-	if input_component.boost_released:
-		audio_component.play_sound(boost_sfx)
+	if input_component.boost_released and movement_component.can_boost:
+		audio_component.play_sound("boost")
 
 func _on_boat_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("water"):
@@ -69,3 +70,4 @@ func _on_floater_3_area_exited(area: Area2D) -> void:
 func _on_boat_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("walls"):
 		direction_component.wall_collision()
+		audio_component.play_sound("wall_hit")

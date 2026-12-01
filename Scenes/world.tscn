@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://bcl706rw66blm"]
+[gd_scene load_steps=21 format=4 uid="uid://bcl706rw66blm"]
 
 [ext_resource type="PackedScene" uid="uid://bffcyb2clqwow" path="res://Scenes/boat.tscn" id="1_k2pmg"]
 [ext_resource type="Texture2D" uid="uid://bvyqe23l826cf" path="res://Textures/White.png" id="1_pdlsc"]
@@ -53,6 +53,24 @@ sources/0 = SubResource("TileSetAtlasSource_q3dky")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2weqd"]
 size = Vector2(6784, 29811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ibet0"]
+size = Vector2(6766, 29811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xhkuq"]
+size = Vector2(6746, 29811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_loa5q"]
+size = Vector2(6768.93, 29811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jxxy1"]
+size = Vector2(6754.93, 29811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6odc"]
+size = Vector2(6767.03, 29811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qq5gn"]
+size = Vector2(6747.03, 29811)
 
 [node name="World" type="Node2D"]
 
@@ -195,7 +213,8 @@ texture = ExtResource("1_pdlsc")
 offset = Vector2(-0.005, 0.02)
 
 [node name="Background" type="Parallax2D" parent="."]
-scroll_scale = Vector2(0.5, 1)
+scroll_scale = Vector2(0.25, 0.25)
+scroll_offset = Vector2(0, 600)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Background"]
 z_index = -1
@@ -243,6 +262,14 @@ texture_scale = 5.53
 position = Vector2(-1331, -11777.5)
 shape = SubResource("RectangleShape2D_2weqd")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls/Wall"]
+position = Vector2(-1340, -11777.5)
+shape = SubResource("RectangleShape2D_ibet0")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls/Wall"]
+position = Vector2(-1350, -11777.5)
+shape = SubResource("RectangleShape2D_xhkuq")
+
 [node name="Wall2" type="AnimatableBody2D" parent="Walls" groups=["walls"]]
 z_index = 8
 position = Vector2(-5790, -28636)
@@ -268,6 +295,14 @@ texture_scale = 5.53
 position = Vector2(-1331, -11777.5)
 shape = SubResource("RectangleShape2D_2weqd")
 
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls/Wall2"]
+position = Vector2(-1338.54, -11777.5)
+shape = SubResource("RectangleShape2D_loa5q")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls/Wall2"]
+position = Vector2(-1345.54, -11777.5)
+shape = SubResource("RectangleShape2D_jxxy1")
+
 [node name="Wall3" type="AnimatableBody2D" parent="Walls" groups=["walls"]]
 position = Vector2(9490, -23449)
 rotation = 3.14159
@@ -290,3 +325,11 @@ texture_scale = 5.53
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Wall3"]
 position = Vector2(-1331, -11777.5)
 shape = SubResource("RectangleShape2D_2weqd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Walls/Wall3"]
+position = Vector2(-1339.49, -11777.5)
+shape = SubResource("RectangleShape2D_q6odc")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls/Wall3"]
+position = Vector2(-1349.49, -11777.5)
+shape = SubResource("RectangleShape2D_qq5gn")
