@@ -1,10 +1,14 @@
-[gd_scene load_steps=21 format=4 uid="uid://bcl706rw66blm"]
+[gd_scene load_steps=25 format=4 uid="uid://bcl706rw66blm"]
 
+[ext_resource type="Script" path="res://Scripts/State/State_machine.gd" id="1_ghgmw"]
 [ext_resource type="PackedScene" uid="uid://bffcyb2clqwow" path="res://Scenes/boat.tscn" id="1_k2pmg"]
 [ext_resource type="Texture2D" uid="uid://bvyqe23l826cf" path="res://Textures/White.png" id="1_pdlsc"]
 [ext_resource type="Script" path="res://Scripts/components/Input_component.gd" id="2_5u4b6"]
+[ext_resource type="Script" path="res://Scripts/State/game_loop.gd" id="2_f8quq"]
 [ext_resource type="Texture2D" uid="uid://umxehheej1x5" path="res://Textures/Background.png" id="4_2hewq"]
 [ext_resource type="Texture2D" uid="uid://cx0emafy875e2" path="res://Textures/Water_reflect.png" id="5_x4www"]
+[ext_resource type="Script" path="res://Scripts/spawn_manager.gd" id="7_8hplx"]
+[ext_resource type="PackedScene" uid="uid://drp7vwaytry8w" path="res://Scenes/spawner.tscn" id="8_ouqwd"]
 
 [sub_resource type="Gradient" id="Gradient_fdyhf"]
 
@@ -73,6 +77,12 @@ size = Vector2(6767.03, 29811)
 size = Vector2(6747.03, 29811)
 
 [node name="World" type="Node2D"]
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource("1_ghgmw")
+
+[node name="game_loop" type="Node" parent="StateMachine"]
+script = ExtResource("2_f8quq")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_714pr")
@@ -333,3 +343,19 @@ shape = SubResource("RectangleShape2D_q6odc")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Walls/Wall3"]
 position = Vector2(-1349.49, -11777.5)
 shape = SubResource("RectangleShape2D_qq5gn")
+
+[node name="Spawner_manager" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("7_8hplx")
+
+[node name="Spawner" parent="Spawner_manager" groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3144, -104)
+
+[node name="Spawner2" parent="Spawner_manager" groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3714, -226)
+
+[node name="Spawner3" parent="Spawner_manager" groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3808, -128)
+
+[node name="Spawner4" parent="Spawner_manager" groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3248, -336)

@@ -33,6 +33,8 @@ func particles() -> void:
 	water.emitting = body.submerge
 	water.scale_amount_max = clamp(abs(body.velocity.x) * 0.1 / Global.time_scale, 0, 55)
 	water.initial_velocity_min = clamp(abs(body.velocity.x) * 0.1 / Global.time_scale, 0, 676)
+	
+	# Boosting
 
 func collision_particles() -> void:
 	body.collision_particles.emitting = true

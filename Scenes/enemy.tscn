@@ -1,0 +1,55 @@
+[gd_scene load_steps=6 format=3 uid="uid://b1u00wyqgxb68"]
+
+[ext_resource type="Script" path="res://Scripts/ennemy.gd" id="1_541ng"]
+[ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="2_a3ebc"]
+[ext_resource type="Script" path="res://Scripts/components/Audio_component.gd" id="2_q38ma"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_eiea5"]
+radius = 30.0
+height = 60.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uk1xa"]
+radius = 30.0
+
+[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+script = ExtResource("1_541ng")
+speed = 10.0
+
+[node name="AudioComponent" type="Node" parent="."]
+script = ExtResource("2_q38ma")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("SphereMesh_eiea5")
+
+[node name="Enemy_area" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy_area"]
+shape = SubResource("CircleShape2D_uk1xa")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+blend_mode = 2
+texture = ExtResource("2_a3ebc")
+texture_scale = 0.25
+
+[node name="take_damage" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 32
+lifetime = 0.25
+one_shot = true
+explosiveness = 1.0
+randomness = 0.42
+emission_shape = 1
+emission_sphere_radius = 15.63
+particle_flag_align_y = true
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 234.29
+initial_velocity_max = 291.44
+scale_amount_min = 1.39
+scale_amount_max = 15.8
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]

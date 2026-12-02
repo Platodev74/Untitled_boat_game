@@ -13,7 +13,7 @@ var angular_damp := 1
 var can_boost: bool = true
 
 
-func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
+func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
 	if body == null or input_cmoponent == null:
 		print("not BODY or INPUT_COMPONENT")
 		return
@@ -25,7 +25,7 @@ func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_releas
 	
 	
 	if boost_released:
-		apply_boost(delta,boost_released,faced)
+		apply_boost(delta,faced)
 	
 	# Apply gravity
 	body.velocity += body.get_gravity() * delta * Global.time_scale * Global.time_scale
@@ -35,7 +35,7 @@ func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_releas
 	body.velocity.y -= float(body.floater_3) * body.get_gravity().y * pow(abs(body.Floater_3.global_position.y/10),1) * delta * Global.time_scale
 	
 	# Rotate
-	body.rotate(-direction * rotate_factor * pow(Global.time_scale,0.3) * delta)
+	body.rotate(-direction * rotate_factor * delta)
 	
 	# Amortiguate velocity
 	body.velocity.x += -sign(body.velocity.x) * abs(body.velocity.x) * linear_damp.x * Global.time_scale
@@ -53,7 +53,7 @@ func update(delta: float,boost_just_pressed:bool,boost_pressed:bool,boost_releas
 	body.move_and_slide()
 
 # Boost
-func apply_boost(delta,boosting:bool,faced:float) -> void:
+func apply_boost(_delta,faced:float) -> void:
 	if can_boost:
 		body.velocity.x = cos(body.rotation) * faced * 8000
 		body.velocity.y = sin(body.rotation) * faced * 8000
@@ -68,5 +68,6 @@ func wall_collision(force: Vector2) -> void:
 	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
 	body.animation_component.collision_particles()
 
-func ennemy_collision(force: Vector2) -> void:
-	pass
+func enemy_collision(force: Vector2) -> void:
+	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
+	body.animation_component.collision_particles()

@@ -11,7 +11,6 @@ extends CharacterBody2D
 @onready var Floater_1: Area2D = %Floater_1
 @onready var Floater_2: Area2D = %Floater_2
 @onready var Floater_3: Area2D = %Floater_3
-@onready var boost_time: Timer = %Boost_time
 @onready var water_particles: CPUParticles2D = %Water_particles
 @onready var collision_particles: CPUParticles2D = %Collision_particles
 @onready var boost_particles: CPUParticles2D = %Boost_particles
@@ -23,7 +22,7 @@ var floater_2: bool
 var floater_3: bool
 var cann_boost:= true
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	animation_component.animate_sprite(submerge,input_component.move_dir)
 	animation_component.particles()
 
@@ -35,9 +34,17 @@ func _physics_process(delta: float) -> void:
 	if input_component.boost_released and movement_component.can_boost:
 		audio_component.play_sound("boost")
 
+func enemy_collision(area) -> void:
+	if movement_component.can_boost == false:
+		if area.get_parent().has_method("take_damage"):
+			area.get_parent().take_damage()
+		direction_component.enemy_collision()
+
 func _on_boat_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("water"):
 		submerge = true
+	if area.get_parent().is_in_group("enemy"):
+		enemy_collision(area)
 
 func _on_floater_1_area_entered(area: Area2D) -> void:
 	if area.is_in_group("water"):

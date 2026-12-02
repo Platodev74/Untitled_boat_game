@@ -11,6 +11,6 @@ func wall_collision() -> void:
 	print(body.velocity)
 	movement_component.wall_collision(-body.velocity)
 
-func ennemy_collision() -> void:
+func enemy_collision() -> void:
 	collision_particles.emitting = true
-	movement_component.ennemy_collision((body.global_position - global_position) * clamp(body.linear_velocity.length()*20,400,800))
+	movement_component.enemy_collision(-body.velocity)

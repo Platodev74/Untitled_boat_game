@@ -18,14 +18,18 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Global="*res://Scripts/Global_variables.gd"
-Audio="*res://Scripts/resources/Audio_settings.gd"
+Global="*res://Scripts/autoloads/Global_variables.gd"
+Audio="*res://Scripts/autoloads/Audio_settings.gd"
+Signals="*res://Scripts/autoloads/Signals.gd"
 
 [global_group]
 
 floater=""
 water=""
 walls=""
+player=""
+enemy=""
+spawner=""
 
 [input]
 
