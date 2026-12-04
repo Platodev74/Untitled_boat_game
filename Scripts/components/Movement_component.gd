@@ -21,7 +21,7 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 	if body.floater_3:
 		linear_damp = Vector2(0.05,0.05)
 	else :
-		linear_damp = Vector2(0.025,0.025)
+		linear_damp = Vector2(0.005,0.005)
 	
 	
 	if boost_released:

@@ -358,7 +358,7 @@ shape = SubResource("CircleShape2D_kk1ln")
 [node name="PointLight2D" type="PointLight2D" parent="."]
 blend_mode = 2
 texture = ExtResource("8_w72bd")
-texture_scale = 3.0
+texture_scale = 2.5
 
 [node name="Water_particles" type="CPUParticles2D" parent="."]
 unique_name_in_owner = true
