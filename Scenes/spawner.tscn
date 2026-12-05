@@ -16,6 +16,7 @@ script = ExtResource("1_rru6u")
 
 [node name="spawn_particles" type="CPUParticles2D" parent="." unique_id=965495407]
 position = Vector2(0, 8)
+emitting = false
 amount = 80
 lifetime = 2.0
 emission_shape = 1
