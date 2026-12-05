@@ -1,16 +1,16 @@
-[gd_scene load_steps=59 format=3 uid="uid://bffcyb2clqwow"]
+[gd_scene format=3 uid="uid://bffcyb2clqwow"]
 
-[ext_resource type="Script" path="res://Scripts/boat.gd" id="1_2yvi6"]
+[ext_resource type="Script" uid="uid://uesbkc4y2nhl" path="res://Scripts/boat.gd" id="1_2yvi6"]
 [ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
-[ext_resource type="Script" path="res://Scripts/components/Animation_component.gd" id="2_rjekg"]
-[ext_resource type="Script" path="res://Scripts/components/Input_component.gd" id="3_5m5w5"]
-[ext_resource type="Script" path="res://Scripts/components/Movement_component.gd" id="4_djih3"]
-[ext_resource type="Script" path="res://Scripts/components/Target_component.gd" id="5_ckj4u"]
-[ext_resource type="Script" path="res://Scripts/components/Audio_component.gd" id="5_v2fnk"]
+[ext_resource type="Script" uid="uid://gkk2mpvpno7v" path="res://Scripts/components/Animation_component.gd" id="2_rjekg"]
+[ext_resource type="Script" uid="uid://w1womjx5r13l" path="res://Scripts/components/Input_component.gd" id="3_5m5w5"]
+[ext_resource type="Script" uid="uid://cbay5j2hfk02l" path="res://Scripts/components/Movement_component.gd" id="4_djih3"]
+[ext_resource type="Script" uid="uid://rssstm4hud3p" path="res://Scripts/components/Target_component.gd" id="5_ckj4u"]
+[ext_resource type="Script" uid="uid://cdfwp8w282xik" path="res://Scripts/components/Audio_component.gd" id="5_v2fnk"]
 [ext_resource type="AudioStream" uid="uid://byvcwd7v1enqv" path="res://Audio/alarm.wav" id="6_4351l"]
-[ext_resource type="Script" path="res://Scripts/components/direction_component.gd" id="6_va8sw"]
-[ext_resource type="Shader" path="res://Shaders/camera.gdshader" id="7_146tp"]
-[ext_resource type="Script" path="res://Scripts/camera.gd" id="7_dg4y5"]
+[ext_resource type="Script" uid="uid://voa1vxpx72nl" path="res://Scripts/components/direction_component.gd" id="6_va8sw"]
+[ext_resource type="Shader" uid="uid://dwwu6xny6iou" path="res://Shaders/camera.gdshader" id="7_146tp"]
+[ext_resource type="Script" uid="uid://8cpnuer7835r" path="res://Scripts/camera.gd" id="7_dg4y5"]
 [ext_resource type="AudioStream" uid="uid://boer66sxqvkmg" path="res://Audio/boost.wav" id="7_wvfln"]
 [ext_resource type="Texture2D" uid="uid://ceklp560p2nli" path="res://icon.svg" id="8_5dqy6"]
 [ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="8_w72bd"]
@@ -45,9 +45,9 @@ stream_0/stream = ExtResource("12_qxi3q")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
 shader = ExtResource("7_146tp")
-shader_parameter/pixel_size = 2.4
-shader_parameter/bar_count = 800.0
-shader_parameter/bar_opacity = 0.25
+shader_parameter/pixel_size = 0.10000000149012
+shader_parameter/bar_count = 450.0
+shader_parameter/bar_opacity = 0.0
 shader_parameter/saturation = 1.0
 shader_parameter/lightness = 1.05
 
@@ -153,7 +153,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fo7kb")
 }],
-"loop": false,
+"loop": 0,
 "name": &"turn_left",
 "speed": 30.0
 }, {
@@ -185,7 +185,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_47mn8")
 }],
-"loop": false,
+"loop": 0,
 "name": &"turn_right",
 "speed": 30.0
 }]
@@ -201,7 +201,7 @@ height = 17.63
 [sub_resource type="CircleShape2D" id="CircleShape2D_kk1ln"]
 
 [sub_resource type="Curve" id="Curve_lm1k4"]
-max_value = 100.0
+_limits = [0.0, 100.0, 0.0, 1.0]
 _data = [Vector2(0, 100), 0.0, 0.0, 0, 0, Vector2(0.41573, 51.6484), -143.443, -143.443, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
@@ -218,7 +218,7 @@ offsets = PackedFloat32Array(0.573333, 1)
 colors = PackedColorArray(0, 0.766667, 1, 1, 1, 1, 1, 1)
 
 [sub_resource type="Curve" id="Curve_jow4e"]
-max_value = 100.0
+_limits = [0.0, 100.0, 0.0, 1.0]
 _data = [Vector2(0, 100), 0.0, 0.0, 0, 0, Vector2(0.41573, 51.6484), -143.443, -143.443, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
@@ -243,60 +243,60 @@ interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.567657)
 
 [sub_resource type="Curve" id="Curve_1c322"]
-min_value = -1.0
+_limits = [-1.0, 1.0, 0.0, 1.0]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
-[node name="Boat" type="CharacterBody2D" groups=["player"]]
+[node name="Boat" type="CharacterBody2D" unique_id=1753119533 groups=["player"]]
 script = ExtResource("1_2yvi6")
 
-[node name="AnimationComponent" type="Node" parent="." node_paths=PackedStringArray("body", "sprite")]
+[node name="AnimationComponent" type="Node" parent="." unique_id=1340821198 node_paths=PackedStringArray("body", "sprite")]
 unique_name_in_owner = true
 script = ExtResource("2_rjekg")
 body = NodePath("..")
 sprite = NodePath("../Sprite")
 
-[node name="InputComponent" type="Node" parent="." node_paths=PackedStringArray("body")]
+[node name="InputComponent" type="Node" parent="." unique_id=2047597483 node_paths=PackedStringArray("body")]
 unique_name_in_owner = true
 script = ExtResource("3_5m5w5")
 body = NodePath("..")
 
-[node name="MovementComponent" type="Node" parent="." node_paths=PackedStringArray("body", "input_cmoponent")]
+[node name="MovementComponent" type="Node" parent="." unique_id=773389799 node_paths=PackedStringArray("body", "input_cmoponent")]
 unique_name_in_owner = true
 script = ExtResource("4_djih3")
 body = NodePath("..")
 input_cmoponent = NodePath("../InputComponent")
 rotate_factor = 4.0
 
-[node name="AudioComponent" type="Node" parent="."]
+[node name="AudioComponent" type="Node" parent="." unique_id=450693554]
 unique_name_in_owner = true
 script = ExtResource("5_v2fnk")
 audio_settings = Array[AudioStreamRandomizer]([SubResource("AudioStreamRandomizer_cvplq"), SubResource("AudioStreamRandomizer_jhomi"), SubResource("AudioStreamRandomizer_7omq3"), SubResource("AudioStreamRandomizer_2uafx"), SubResource("AudioStreamRandomizer_fo4gp"), SubResource("AudioStreamRandomizer_xd86g")])
 
-[node name="TargetComponent" type="Node2D" parent="." node_paths=PackedStringArray("body")]
+[node name="TargetComponent" type="Node2D" parent="." unique_id=964015140 node_paths=PackedStringArray("body")]
 unique_name_in_owner = true
 script = ExtResource("5_ckj4u")
 body = NodePath("..")
 
-[node name="Camera" type="Camera2D" parent="TargetComponent" node_paths=PackedStringArray("target", "boat")]
+[node name="Camera" type="Camera2D" parent="TargetComponent" unique_id=1191655646 node_paths=PackedStringArray("target", "boat")]
 script = ExtResource("7_dg4y5")
 target = NodePath("..")
 boat = NodePath("../..")
 
-[node name="DirectionComponent" type="Node2D" parent="." node_paths=PackedStringArray("body", "collision_particles", "movement_component")]
+[node name="DirectionComponent" type="Node2D" parent="." unique_id=1785840876 node_paths=PackedStringArray("body", "collision_particles", "movement_component")]
 unique_name_in_owner = true
 script = ExtResource("6_va8sw")
 body = NodePath("..")
 collision_particles = NodePath("../Collision_particles")
 movement_component = NodePath("../MovementComponent")
 
-[node name="Sprite2D" type="Sprite2D" parent="DirectionComponent"]
+[node name="Sprite2D" type="Sprite2D" parent="DirectionComponent" unique_id=1874966362]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_5dqy6")
 
-[node name="Shader" type="CanvasLayer" parent="."]
+[node name="Shader" type="CanvasLayer" parent="." unique_id=1010118539]
 
-[node name="Control" type="Control" parent="Shader"]
+[node name="Control" type="Control" parent="Shader" unique_id=1106054528]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -304,7 +304,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="shader_texture" type="ColorRect" parent="Shader/Control"]
+[node name="shader_texture" type="ColorRect" parent="Shader/Control" unique_id=987348613]
 material = SubResource("ShaderMaterial_nt2xy")
 layout_mode = 1
 anchors_preset = 15
@@ -313,54 +313,54 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Sprite" type="AnimatedSprite2D" parent="."]
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=482881414]
 texture_filter = 1
 position = Vector2(0, -16.29)
 scale = Vector2(2.13, 2.13)
 sprite_frames = SubResource("SpriteFrames_uhdmr")
 animation = &"turn_left"
 
-[node name="Boat_area" type="Area2D" parent="."]
+[node name="Boat_area" type="Area2D" parent="." unique_id=2005407585]
 
-[node name="boat_collision" type="CollisionShape2D" parent="Boat_area"]
+[node name="boat_collision" type="CollisionShape2D" parent="Boat_area" unique_id=1059064165]
 position = Vector2(1, -8)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_pjnma")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=943230382]
 visible = false
 position = Vector2(0.815, -7.95)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_kfept")
 disabled = true
 
-[node name="Floater_1" type="Area2D" parent="." groups=["floater"]]
+[node name="Floater_1" type="Area2D" parent="." unique_id=1120994600 groups=["floater"]]
 unique_name_in_owner = true
 position = Vector2(-51, 10)
 
-[node name="floater_1" type="CollisionShape2D" parent="Floater_1"]
+[node name="floater_1" type="CollisionShape2D" parent="Floater_1" unique_id=1978899463]
 shape = SubResource("CircleShape2D_kk1ln")
 
-[node name="Floater_2" type="Area2D" parent="." groups=["floater"]]
+[node name="Floater_2" type="Area2D" parent="." unique_id=1337443267 groups=["floater"]]
 unique_name_in_owner = true
 position = Vector2(52, 10)
 
-[node name="floater_2" type="CollisionShape2D" parent="Floater_2"]
+[node name="floater_2" type="CollisionShape2D" parent="Floater_2" unique_id=1516892153]
 shape = SubResource("CircleShape2D_kk1ln")
 
-[node name="Floater_3" type="Area2D" parent="." groups=["floater"]]
+[node name="Floater_3" type="Area2D" parent="." unique_id=1475059745 groups=["floater"]]
 unique_name_in_owner = true
 position = Vector2(0, 13)
 
-[node name="floater_3" type="CollisionShape2D" parent="Floater_3"]
+[node name="floater_3" type="CollisionShape2D" parent="Floater_3" unique_id=975859134]
 shape = SubResource("CircleShape2D_kk1ln")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1797224265]
 blend_mode = 2
 texture = ExtResource("8_w72bd")
 texture_scale = 2.5
 
-[node name="Water_particles" type="CPUParticles2D" parent="."]
+[node name="Water_particles" type="CPUParticles2D" parent="." unique_id=712891308]
 unique_name_in_owner = true
 position = Vector2(-61, 0)
 rotation = 1.628
@@ -384,7 +384,7 @@ color = Color(0, 0.9, 1, 1)
 color_ramp = SubResource("Gradient_xmllk")
 color_initial_ramp = SubResource("Gradient_11le2")
 
-[node name="Collision_particles" type="CPUParticles2D" parent="."]
+[node name="Collision_particles" type="CPUParticles2D" parent="." unique_id=914282860]
 unique_name_in_owner = true
 rotation = 1.628
 emitting = false
@@ -409,7 +409,7 @@ scale_amount_curve = SubResource("Curve_dfq6r")
 color = Color(0.74, 0.321653, 0.2664, 1)
 color_ramp = SubResource("Gradient_fev5j")
 
-[node name="Boost_particles" type="CPUParticles2D" parent="."]
+[node name="Boost_particles" type="CPUParticles2D" parent="." unique_id=325437265]
 unique_name_in_owner = true
 position = Vector2(0, -17)
 emitting = false
@@ -430,7 +430,7 @@ scale_amount_curve = SubResource("Curve_fs7b5")
 color_ramp = SubResource("Gradient_udgqf")
 hue_variation_curve = SubResource("Curve_1c322")
 
-[node name="Sfx" type="AudioStreamPlayer" parent="."]
+[node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=1769995334]
 unique_name_in_owner = true
 volume_db = -5.851
 

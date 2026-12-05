@@ -1,16 +1,33 @@
-[gd_scene load_steps=3 format=3 uid="uid://drp7vwaytry8w"]
+[gd_scene format=3 uid="uid://drp7vwaytry8w"]
 
-[ext_resource type="Script" path="res://Scripts/spawner.gd" id="1_rru6u"]
-[ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="3_h2fk7"]
+[ext_resource type="Script" uid="uid://xi6to10wabuq" path="res://Scripts/spawner.gd" id="1_rru6u"]
 
-[node name="Spawner" type="Node2D"]
+[sub_resource type="Curve" id="Curve_cd2ns"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9308511, 0.47191018), -2.0369167, -2.0369167, 0, 0, Vector2(1, 0), -18.588789, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_l3aca"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.66049385)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[node name="Spawner" type="Node2D" unique_id=812082599]
 script = ExtResource("1_rru6u")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
-texture_filter = 1
-color = Color(1, 0, 0, 1)
-blend_mode = 2
-texture = ExtResource("3_h2fk7")
-
-[node name="spawn_particles" type="CPUParticles2D" parent="."]
+[node name="spawn_particles" type="CPUParticles2D" parent="." unique_id=965495407]
 position = Vector2(0, 8)
+amount = 80
+lifetime = 2.0
+emission_shape = 1
+emission_sphere_radius = 91.06
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 8.41
+angular_velocity_max = 256.3
+radial_accel_min = -11.88
+radial_accel_max = -11.88
+scale_amount_min = 3.8
+scale_amount_max = 21.86
+scale_amount_curve = SubResource("Curve_cd2ns")
+color = Color(1, 0, 0, 1)
+color_ramp = SubResource("Gradient_l3aca")

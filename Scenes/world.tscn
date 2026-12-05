@@ -18,9 +18,11 @@ gradient = SubResource("Gradient_fdyhf")
 [sub_resource type="Environment" id="Environment_714pr"]
 resource_local_to_scene = true
 background_mode = 3
+background_canvas_max_layer = 2
 glow_enabled = true
 glow_levels/1 = 16.0
 glow_levels/3 = 0.0
+glow_levels/4 = 0.0
 glow_strength = 1.02
 glow_mix = 0.2
 glow_blend_mode = 4
@@ -347,193 +349,6 @@ shape = SubResource("RectangleShape2D_q6odc")
 position = Vector2(-1349.49, -11777.5)
 shape = SubResource("RectangleShape2D_qq5gn")
 
-[node name="Spawner_manager" type="Node2D" parent="." unique_id=1064343047]
-unique_name_in_owner = true
-script = ExtResource("7_8hplx")
-
-[node name="Spawner" parent="Spawner_manager" unique_id=1519322824 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3182, -1209)
-
-[node name="Spawner2" parent="Spawner_manager" unique_id=1713219503 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-1339, -505)
-
-[node name="Spawner3" parent="Spawner_manager" unique_id=836358572 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(764, -331)
-
-[node name="Spawner4" parent="Spawner_manager" unique_id=49655074 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(4994, -273)
-
-[node name="Spawner5" parent="Spawner_manager" unique_id=738678741 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(3140, -1111)
-
-[node name="Spawner6" parent="Spawner_manager" unique_id=412989965 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(1362, -1619)
-
-[node name="Spawner7" parent="Spawner_manager" unique_id=1878338429 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-505, -1581)
-
-[node name="Spawner8" parent="Spawner_manager" unique_id=907011264 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-1902, -2000)
-
-[node name="Spawner9" parent="Spawner_manager" unique_id=279555617 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3436, -2996)
-
-[node name="Spawner10" parent="Spawner_manager" unique_id=1359117123 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-1862, -3696)
-
-[node name="Spawner11" parent="Spawner_manager" unique_id=318852600 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-490, -2916)
-
-[node name="Spawner12" parent="Spawner_manager" unique_id=1438812744 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(1232, -3952)
-
-[node name="Spawner13" parent="Spawner_manager" unique_id=2091587107 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(3143, -2983)
-
-[node name="Spawner14" parent="Spawner_manager" unique_id=1379342414 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(5080, -2230)
-
-[node name="Spawner15" parent="Spawner_manager" unique_id=1554062821 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(6479, -992)
-
-[node name="Spawner16" parent="Spawner_manager" unique_id=2017583553 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(6425, -3077)
-
-[node name="Spawner17" parent="Spawner_manager" unique_id=903836041 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(4999, -4234)
-
-[node name="Spawner18" parent="Spawner_manager" unique_id=1797909410 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(3115, -5135)
-
-[node name="Spawner19" parent="Spawner_manager" unique_id=325329890 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(1097, -5808)
-
-[node name="Spawner20" parent="Spawner_manager" unique_id=543513437 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-423, -4678)
-
-[node name="Spawner22" parent="Spawner_manager" unique_id=1887911162 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-1903, -6562)
-
-[node name="Spawner23" parent="Spawner_manager" unique_id=1873872550 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(4991, -6098)
-
-[node name="Spawner24" parent="Spawner_manager" unique_id=940408632 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(6503, -5392)
-
-[node name="Spawner25" parent="Spawner_manager" unique_id=1808110181 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(6403, -8043)
-
-[node name="Spawner26" parent="Spawner_manager" unique_id=1167992765 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(3239, -7672)
-
-[node name="Spawner27" parent="Spawner_manager" unique_id=1232717573 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-453, -7900)
-
-[node name="Spawner28" parent="Spawner_manager" unique_id=446729362 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3646, -8028)
-
-[node name="Spawner29" parent="Spawner_manager" unique_id=962149978 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-2007, -9083)
-
-[node name="Spawner30" parent="Spawner_manager" unique_id=719223909 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(1001, -9140)
-
-[node name="Spawner31" parent="Spawner_manager" unique_id=436329254 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(4280, -9454)
-
-[node name="Spawner32" parent="Spawner_manager" unique_id=794502241 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(5876, -10808)
-
-[node name="Spawner33" parent="Spawner_manager" unique_id=534452444 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(2540, -11107)
-
-[node name="Spawner34" parent="Spawner_manager" unique_id=79573080 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-653, -11178)
-
-[node name="Spawner35" parent="Spawner_manager" unique_id=590618109 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3675, -10408)
-
-[node name="Spawner36" parent="Spawner_manager" unique_id=2054919951 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3661, -12446)
-
-[node name="Spawner37" parent="Spawner_manager" unique_id=1105986670 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-1366, -13244)
-
-[node name="Spawner38" parent="Spawner_manager" unique_id=764917975 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(1228, -13615)
-
-[node name="Spawner39" parent="Spawner_manager" unique_id=906955230 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(4478, -13558)
-
-[node name="Spawner40" parent="Spawner_manager" unique_id=773988593 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(5633, -15354)
-
-[node name="Spawner41" parent="Spawner_manager" unique_id=1150696479 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(2896, -15710)
-
-[node name="Spawner42" parent="Spawner_manager" unique_id=712734621 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-169, -15667)
-
-[node name="Spawner43" parent="Spawner_manager" unique_id=1158329477 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3419, -14969)
-
-[node name="Spawner44" parent="Spawner_manager" unique_id=1178356062 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3476, -17592)
-
-[node name="Spawner45" parent="Spawner_manager" unique_id=100718209 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-1723, -18447)
-
-[node name="Spawner46" parent="Spawner_manager" unique_id=413030218 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(1498, -18276)
-
-[node name="Spawner61" parent="Spawner_manager" unique_id=1053930251 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-239, -17415)
-
-[node name="Spawner47" parent="Spawner_manager" unique_id=1016804889 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(4434, -18062)
-
-[node name="Spawner48" parent="Spawner_manager" unique_id=1299820859 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(6073, -19830)
-
-[node name="Spawner49" parent="Spawner_manager" unique_id=1885434896 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(2809, -20129)
-
-[node name="Spawner50" parent="Spawner_manager" unique_id=189204440 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(199, -20586)
-
-[node name="Spawner51" parent="Spawner_manager" unique_id=1723203095 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3649, -20048)
-
-[node name="Spawner52" parent="Spawner_manager" unique_id=955156866 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-1604, -21663)
-
-[node name="Spawner53" parent="Spawner_manager" unique_id=1186051597 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3609, -22605)
-
-[node name="Spawner54" parent="Spawner_manager" unique_id=567248330 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(1436, -22780)
-
-[node name="Spawner55" parent="Spawner_manager" unique_id=110254511 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(4759, -22861)
-
-[node name="Spawner56" parent="Spawner_manager" unique_id=519689876 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(6172, -24153)
-
-[node name="Spawner57" parent="Spawner_manager" unique_id=137269617 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(3185, -25068)
-
-[node name="Spawner58" parent="Spawner_manager" unique_id=1336709048 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-84, -24059)
-
-[node name="Spawner59" parent="Spawner_manager" unique_id=1589008196 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-2573, -24920)
-
-[node name="Spawner60" parent="Spawner_manager" unique_id=1101665598 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-2573, -24920)
-
-[node name="Spawner21" parent="Spawner_manager" unique_id=1552942522 groups=["spawner"] instance=ExtResource("8_ouqwd")]
-position = Vector2(-3599, -5122)
-
 [node name="UI" type="CanvasLayer" parent="." unique_id=1559461916]
 visible = false
 
@@ -578,3 +393,198 @@ theme_override_constants/margin_bottom = 50
 custom_minimum_size = Vector2(600, 150)
 layout_mode = 2
 size_flags_vertical = 4
+
+[node name="Light" type="DirectionalLight2D" parent="." unique_id=780185634]
+range_layer_min = 2
+range_layer_max = 2
+
+[node name="Light_affect" type="CanvasLayer" parent="." unique_id=1754792333]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="Spawner_manager" type="Node2D" parent="Light_affect" unique_id=1064343047]
+unique_name_in_owner = true
+script = ExtResource("7_8hplx")
+
+[node name="Spawner" parent="Light_affect/Spawner_manager" unique_id=1519322824 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3182, -1209)
+
+[node name="Spawner2" parent="Light_affect/Spawner_manager" unique_id=1713219503 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-1339, -505)
+
+[node name="Spawner3" parent="Light_affect/Spawner_manager" unique_id=836358572 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(764, -331)
+
+[node name="Spawner4" parent="Light_affect/Spawner_manager" unique_id=49655074 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(4994, -273)
+
+[node name="Spawner5" parent="Light_affect/Spawner_manager" unique_id=738678741 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(3140, -1111)
+
+[node name="Spawner6" parent="Light_affect/Spawner_manager" unique_id=412989965 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(1362, -1619)
+
+[node name="Spawner7" parent="Light_affect/Spawner_manager" unique_id=1878338429 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-505, -1581)
+
+[node name="Spawner8" parent="Light_affect/Spawner_manager" unique_id=907011264 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-1902, -2000)
+
+[node name="Spawner9" parent="Light_affect/Spawner_manager" unique_id=279555617 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3436, -2996)
+
+[node name="Spawner10" parent="Light_affect/Spawner_manager" unique_id=1359117123 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-1862, -3696)
+
+[node name="Spawner11" parent="Light_affect/Spawner_manager" unique_id=318852600 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-490, -2916)
+
+[node name="Spawner12" parent="Light_affect/Spawner_manager" unique_id=1438812744 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(1232, -3952)
+
+[node name="Spawner13" parent="Light_affect/Spawner_manager" unique_id=2091587107 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(3143, -2983)
+
+[node name="Spawner14" parent="Light_affect/Spawner_manager" unique_id=1379342414 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(5080, -2230)
+
+[node name="Spawner15" parent="Light_affect/Spawner_manager" unique_id=1554062821 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(6479, -992)
+
+[node name="Spawner16" parent="Light_affect/Spawner_manager" unique_id=2017583553 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(6425, -3077)
+
+[node name="Spawner17" parent="Light_affect/Spawner_manager" unique_id=903836041 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(4999, -4234)
+
+[node name="Spawner18" parent="Light_affect/Spawner_manager" unique_id=1797909410 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(3115, -5135)
+
+[node name="Spawner19" parent="Light_affect/Spawner_manager" unique_id=325329890 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(1097, -5808)
+
+[node name="Spawner20" parent="Light_affect/Spawner_manager" unique_id=543513437 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-423, -4678)
+
+[node name="Spawner22" parent="Light_affect/Spawner_manager" unique_id=1887911162 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-1903, -6562)
+
+[node name="Spawner23" parent="Light_affect/Spawner_manager" unique_id=1873872550 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(4991, -6098)
+
+[node name="Spawner24" parent="Light_affect/Spawner_manager" unique_id=940408632 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(6503, -5392)
+
+[node name="Spawner25" parent="Light_affect/Spawner_manager" unique_id=1808110181 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(6403, -8043)
+
+[node name="Spawner26" parent="Light_affect/Spawner_manager" unique_id=1167992765 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(3239, -7672)
+
+[node name="Spawner27" parent="Light_affect/Spawner_manager" unique_id=1232717573 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-453, -7900)
+
+[node name="Spawner28" parent="Light_affect/Spawner_manager" unique_id=446729362 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3646, -8028)
+
+[node name="Spawner29" parent="Light_affect/Spawner_manager" unique_id=962149978 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-2007, -9083)
+
+[node name="Spawner30" parent="Light_affect/Spawner_manager" unique_id=719223909 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(1001, -9140)
+
+[node name="Spawner31" parent="Light_affect/Spawner_manager" unique_id=436329254 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(4280, -9454)
+
+[node name="Spawner32" parent="Light_affect/Spawner_manager" unique_id=794502241 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(5876, -10808)
+
+[node name="Spawner33" parent="Light_affect/Spawner_manager" unique_id=534452444 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(2540, -11107)
+
+[node name="Spawner34" parent="Light_affect/Spawner_manager" unique_id=79573080 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-653, -11178)
+
+[node name="Spawner35" parent="Light_affect/Spawner_manager" unique_id=590618109 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3675, -10408)
+
+[node name="Spawner36" parent="Light_affect/Spawner_manager" unique_id=2054919951 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3661, -12446)
+
+[node name="Spawner37" parent="Light_affect/Spawner_manager" unique_id=1105986670 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-1366, -13244)
+
+[node name="Spawner38" parent="Light_affect/Spawner_manager" unique_id=764917975 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(1228, -13615)
+
+[node name="Spawner39" parent="Light_affect/Spawner_manager" unique_id=906955230 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(4478, -13558)
+
+[node name="Spawner40" parent="Light_affect/Spawner_manager" unique_id=773988593 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(5633, -15354)
+
+[node name="Spawner41" parent="Light_affect/Spawner_manager" unique_id=1150696479 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(2896, -15710)
+
+[node name="Spawner42" parent="Light_affect/Spawner_manager" unique_id=712734621 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-169, -15667)
+
+[node name="Spawner43" parent="Light_affect/Spawner_manager" unique_id=1158329477 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3419, -14969)
+
+[node name="Spawner44" parent="Light_affect/Spawner_manager" unique_id=1178356062 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3476, -17592)
+
+[node name="Spawner45" parent="Light_affect/Spawner_manager" unique_id=100718209 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-1723, -18447)
+
+[node name="Spawner46" parent="Light_affect/Spawner_manager" unique_id=413030218 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(1498, -18276)
+
+[node name="Spawner61" parent="Light_affect/Spawner_manager" unique_id=1053930251 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-239, -17415)
+
+[node name="Spawner47" parent="Light_affect/Spawner_manager" unique_id=1016804889 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(4434, -18062)
+
+[node name="Spawner48" parent="Light_affect/Spawner_manager" unique_id=1299820859 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(6073, -19830)
+
+[node name="Spawner49" parent="Light_affect/Spawner_manager" unique_id=1885434896 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(2809, -20129)
+
+[node name="Spawner50" parent="Light_affect/Spawner_manager" unique_id=189204440 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(199, -20586)
+
+[node name="Spawner51" parent="Light_affect/Spawner_manager" unique_id=1723203095 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3649, -20048)
+
+[node name="Spawner52" parent="Light_affect/Spawner_manager" unique_id=955156866 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-1604, -21663)
+
+[node name="Spawner53" parent="Light_affect/Spawner_manager" unique_id=1186051597 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3609, -22605)
+
+[node name="Spawner54" parent="Light_affect/Spawner_manager" unique_id=567248330 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(1436, -22780)
+
+[node name="Spawner55" parent="Light_affect/Spawner_manager" unique_id=110254511 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(4759, -22861)
+
+[node name="Spawner56" parent="Light_affect/Spawner_manager" unique_id=519689876 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(6172, -24153)
+
+[node name="Spawner57" parent="Light_affect/Spawner_manager" unique_id=137269617 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(3185, -25068)
+
+[node name="Spawner58" parent="Light_affect/Spawner_manager" unique_id=1336709048 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-84, -24059)
+
+[node name="Spawner59" parent="Light_affect/Spawner_manager" unique_id=1589008196 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-2573, -24920)
+
+[node name="Spawner60" parent="Light_affect/Spawner_manager" unique_id=1101665598 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-2573, -24920)
+
+[node name="Spawner21" parent="Light_affect/Spawner_manager" unique_id=1552942522 groups=["spawner"] instance=ExtResource("8_ouqwd")]
+position = Vector2(-3599, -5122)
