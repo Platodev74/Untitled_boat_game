@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Untitled_boat_game"
-run/main_scene="res://Scenes/world.tscn"
+run/main_scene="uid://cvmgq3ahxbisu"
 config/features=PackedStringArray("4.7", "Forward Plus")
 run/max_fps=60
 config/icon="res://icon.svg"
@@ -23,8 +23,12 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*res://Scripts/autoloads/Global_variables.gd"
-Audio="*res://Scripts/autoloads/Audio_settings.gd"
 Signals="*res://Scripts/autoloads/Signals.gd"
+
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
 
 [editor]
 

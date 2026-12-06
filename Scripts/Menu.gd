@@ -1,5 +1,7 @@
 extends Node2D
 
+@onready var audio_component: AudioComponent = $AudioComponent
+
 @export var light:= PointLight2D
 @export var particles:= CPUParticles2D
 @onready var water_r: TileMapLayer = %TileMapLayer
@@ -24,3 +26,7 @@ func _process(delta: float) -> void:
 
 func _on_start_pressed() -> void:
 	Global.scene_changer(Global.world)
+
+
+func _on_hewoo_pressed() -> void:
+	audio_component.play_sound(Global.streams["miaw"])

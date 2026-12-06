@@ -9,6 +9,14 @@
 [ext_resource type="Texture2D" uid="uid://umxehheej1x5" path="res://Textures/Background.png" id="7_6swd7"]
 [ext_resource type="Texture2D" uid="uid://cx0emafy875e2" path="res://Textures/Water_reflect.png" id="8_7qvly"]
 [ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="9_6swd7"]
+[ext_resource type="Script" uid="uid://cdfwp8w282xik" path="res://Scripts/components/Audio_component.gd" id="10_7qvly"]
+[ext_resource type="AudioStream" uid="uid://byvcwd7v1enqv" path="res://Audio/alarm.wav" id="11_kmwmt"]
+[ext_resource type="AudioStream" uid="uid://boer66sxqvkmg" path="res://Audio/boost.wav" id="12_rc6uw"]
+[ext_resource type="AudioStream" uid="uid://bgv04wg7smsij" path="res://Audio/coin.wav" id="13_dldpb"]
+[ext_resource type="AudioStream" uid="uid://b5qfqei83glv0" path="res://Audio/enemy_hit.wav" id="14_d77ms"]
+[ext_resource type="AudioStream" uid="uid://68cyn6xltfqr" path="res://Audio/miaw.wav" id="15_3p34a"]
+[ext_resource type="AudioStream" uid="uid://m0u52aj2fgk" path="res://Audio/upgrade.wav" id="16_owyel"]
+[ext_resource type="AudioStream" uid="uid://dgg6vae0385np" path="res://Audio/wall_hit.wav" id="17_h63v2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_7qvly"]
 font = ExtResource("2_jsrd8")
@@ -75,6 +83,34 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 1)
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.45679012)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_cvplq"]
+streams_count = 1
+stream_0/stream = ExtResource("11_kmwmt")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jhomi"]
+streams_count = 1
+stream_0/stream = ExtResource("12_rc6uw")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7omq3"]
+streams_count = 1
+stream_0/stream = ExtResource("13_dldpb")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2uafx"]
+streams_count = 1
+stream_0/stream = ExtResource("14_d77ms")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8s1eo"]
+streams_count = 1
+stream_0/stream = ExtResource("15_3p34a")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fo4gp"]
+streams_count = 1
+stream_0/stream = ExtResource("16_owyel")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xd86g"]
+streams_count = 1
+stream_0/stream = ExtResource("17_h63v2")
 
 [node name="Menu" type="Node2D" unique_id=1419731689 node_paths=PackedStringArray("light", "particles")]
 script = ExtResource("1_jsrd8")
@@ -263,4 +299,10 @@ scale_amount_curve = SubResource("Curve_6swd7")
 color_ramp = SubResource("Gradient_7qvly")
 color_initial_ramp = SubResource("Gradient_6swd7")
 
+[node name="AudioComponent" type="Node" parent="." unique_id=1429531769]
+script = ExtResource("10_7qvly")
+audio_settings = Array[AudioStreamRandomizer]([SubResource("AudioStreamRandomizer_cvplq"), SubResource("AudioStreamRandomizer_jhomi"), SubResource("AudioStreamRandomizer_7omq3"), SubResource("AudioStreamRandomizer_2uafx"), SubResource("AudioStreamRandomizer_8s1eo"), SubResource("AudioStreamRandomizer_fo4gp"), SubResource("AudioStreamRandomizer_xd86g")])
+metadata/_custom_type_script = "uid://cdfwp8w282xik"
+
 [connection signal="pressed" from="Ui/Menu_UI/VBoxContainer/Start/start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Ui/Menu_UI/VBoxContainer/HBoxContainer/Hewoo/hewoo" to="." method="_on_hewoo_pressed"]

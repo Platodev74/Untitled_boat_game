@@ -32,7 +32,7 @@ func _physics_process(delta: float) -> void:
 	movement_component.update(delta,input_component.boost_just_pressed, input_component.boost_pressed,input_component.boost_released,input_component.move_dir,input_component.last_dir)
 	target_component.move_camera(input_component.last_dir,delta)
 	if input_component.boost_released and movement_component.can_boost:
-		audio_component.play_sound("boost")
+		audio_component.play_sound(Global.streams["boost"])
 
 func enemy_collision(area) -> void:
 	if movement_component.can_boost == false:
@@ -77,4 +77,4 @@ func _on_floater_3_area_exited(area: Area2D) -> void:
 func _on_boat_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("walls"):
 		direction_component.wall_collision()
-		audio_component.play_sound("wall_hit")
+		audio_component.play_sound(Global.streams["wall_hit"])

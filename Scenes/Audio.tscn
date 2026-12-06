@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cikmeon46fpte"]
 
-[ext_resource type="Script" uid="uid://cqtoau8na1uxr" path="res://Scripts/autoloads/AUDIO_PLAYER.gd" id="1_k5euh"]
+[ext_resource type="Script" uid="uid://cqtoau8na1uxr" path="res://Scripts/autoloads/audio_player.gd" id="1_k5euh"]
 
-[node name="Audio" type="AudioStreamPlayer"]
+[node name="Audio" type="AudioStreamPlayer" unique_id=1248844397]
 script = ExtResource("1_k5euh")
