@@ -434,6 +434,11 @@ hue_variation_curve = SubResource("Curve_1c322")
 unique_name_in_owner = true
 volume_db = -5.851
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=316237327]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0.8039216, 0.7058824, 1)
+
 [connection signal="animation_finished" from="Sprite" to="AnimationComponent" method="_on_sprite_animation_finished"]
 [connection signal="area_entered" from="Boat_area" to="." method="_on_boat_area_area_entered"]
 [connection signal="area_exited" from="Boat_area" to="." method="_on_boat_area_area_exited"]
