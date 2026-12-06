@@ -10,11 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://cx0emafy875e2" path="res://Textures/Water_reflect.png" id="5_x4www"]
 [ext_resource type="Script" uid="uid://7rrbi207jn7r" path="res://Scripts/spawn_manager.gd" id="7_8hplx"]
 [ext_resource type="PackedScene" uid="uid://drp7vwaytry8w" path="res://Scenes/spawner.tscn" id="8_ouqwd"]
-[ext_resource type="Texture2D" uid="uid://c31y6jjlukyw6" path="res://Textures/button.png" id="10_0fj1v"]
-[ext_resource type="FontFile" uid="uid://xl4vlu1avrcw" path="res://PressStart2P-Regular.ttf" id="11_ikia7"]
-[ext_resource type="Texture2D" uid="uid://cs1rffjoa0njr" path="res://Textures/quit.png" id="12_7yui6"]
-[ext_resource type="Texture2D" uid="uid://t6m1q3sxorkq" path="res://Textures/settings.png" id="12_c5t2i"]
-[ext_resource type="Texture2D" uid="uid://b26c0h5hhggd5" path="res://Textures/hewoo.png" id="12_e0ngr"]
 
 [sub_resource type="Gradient" id="Gradient_e0ngr"]
 colors = PackedColorArray(0, 0, 0, 1, 0.9122873, 0.91228944, 0.9122889, 1)
@@ -45,23 +40,23 @@ adjustment_color_correction = SubResource("GradientTexture1D_e0ngr")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uqn43"]
 size = Vector2(199, 117)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qw5w1"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0fj1v"]
 texture = ExtResource("4_2hewq")
 0:0/size_in_atlas = Vector2i(4, 4)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_1n5o6"]
 tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_qw5w1")
+sources/0 = SubResource("TileSetAtlasSource_0fj1v")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q3dky"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ikia7"]
 texture = ExtResource("5_x4www")
 0:0/size_in_atlas = Vector2i(4, 4)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_1rdh4"]
 tile_size = Vector2i(64, 64)
-sources/0 = SubResource("TileSetAtlasSource_q3dky")
+sources/0 = SubResource("TileSetAtlasSource_ikia7")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2weqd"]
 size = Vector2(6784, 29811)
@@ -84,12 +79,6 @@ size = Vector2(6767.03, 29811)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qq5gn"]
 size = Vector2(6747.03, 29811)
 
-[sub_resource type="LabelSettings" id="LabelSettings_0fj1v"]
-font = ExtResource("11_ikia7")
-font_size = 87
-font_color = Color(1, 1, 0.827451, 1)
-outline_color = Color(1, 1, 0.827451, 1)
-
 [node name="World" type="Node2D" unique_id=24325554]
 script = ExtResource("1_kn0ld")
 
@@ -110,7 +99,7 @@ script = ExtResource("2_5u4b6")
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="Boat" parent="." unique_id=1753119533 instance=ExtResource("1_k2pmg")]
-position = Vector2(-3496, -217)
+position = Vector2(5, -185)
 
 [node name="Water" type="CanvasLayer" parent="." unique_id=2041976939]
 follow_viewport_enabled = true
@@ -258,107 +247,6 @@ shape = SubResource("RectangleShape2D_qq5gn")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1559461916]
 layer = 3
-
-[node name="Menu_UI" type="Control" parent="UI" unique_id=447930196]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Menu_UI" unique_id=1485587280]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -192.0
-offset_right = 250.0
-offset_bottom = 192.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Start" type="MarginContainer" parent="UI/Menu_UI/VBoxContainer" unique_id=688716544]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_bottom = 20
-
-[node name="start" type="TextureButton" parent="UI/Menu_UI/VBoxContainer/Start" unique_id=1434825958]
-texture_filter = 1
-custom_minimum_size = Vector2(500, 150)
-layout_mode = 2
-texture_normal = ExtResource("10_0fj1v")
-stretch_mode = 0
-
-[node name="label" type="Label" parent="UI/Menu_UI/VBoxContainer/Start/start" unique_id=2027750097]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.045
-anchor_top = 0.195
-anchor_right = 0.95500004
-anchor_bottom = 0.894
-offset_top = -0.050001144
-offset_right = -3.0517578e-05
-offset_bottom = 0.049995422
-grow_horizontal = 2
-grow_vertical = 2
-text = "START"
-label_settings = SubResource("LabelSettings_0fj1v")
-horizontal_alignment = 1
-vertical_alignment = 1
-uppercase = true
-
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/Menu_UI/VBoxContainer" unique_id=1144077517]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/separation = 0
-
-[node name="Hewoo" type="MarginContainer" parent="UI/Menu_UI/VBoxContainer/HBoxContainer" unique_id=906468881]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-
-[node name="hewoo" type="TextureButton" parent="UI/Menu_UI/VBoxContainer/HBoxContainer/Hewoo" unique_id=287253087]
-texture_filter = 1
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-texture_normal = ExtResource("12_e0ngr")
-stretch_mode = 0
-
-[node name="Settings" type="MarginContainer" parent="UI/Menu_UI/VBoxContainer/HBoxContainer" unique_id=56515319]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_right = 25
-
-[node name="settings" type="TextureButton" parent="UI/Menu_UI/VBoxContainer/HBoxContainer/Settings" unique_id=1041630903]
-texture_filter = 1
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-texture_normal = ExtResource("12_c5t2i")
-stretch_mode = 0
-
-[node name="Quit" type="MarginContainer" parent="UI/Menu_UI/VBoxContainer/HBoxContainer" unique_id=731914619]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/margin_left = 0
-
-[node name="quit" type="TextureButton" parent="UI/Menu_UI/VBoxContainer/HBoxContainer/Quit" unique_id=2086989506]
-texture_filter = 1
-custom_minimum_size = Vector2(150, 150)
-layout_mode = 2
-texture_normal = ExtResource("12_7yui6")
-stretch_mode = 0
 
 [node name="Level_UI" type="Control" parent="UI" unique_id=738598819]
 layout_mode = 3
