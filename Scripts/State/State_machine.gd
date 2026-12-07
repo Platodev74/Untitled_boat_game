@@ -8,16 +8,15 @@ var states := {}
 
 func _ready() -> void:
 	for child in get_children():
-		if child is State:
-			states[child.name.to_lower()] = child
-			child.change_state.connect(Change_state)
+		states[child.name.to_lower()] = child
+		child.change_state.connect(Change_state)
 	
 	if initial_state:
 		initial_state.Enter()
 		current_state = initial_state
 
 func _process(delta: float) -> void:
-	pass
+	current_state.Update(delta)
 
 func Change_state(caller_state: State,target_state: String) -> void:
 	if caller_state != current_state or current_state == states[target_state]:
@@ -32,4 +31,3 @@ func Change_state(caller_state: State,target_state: String) -> void:
 	
 	new_state_check.Enter()
 	current_state = new_state_check
-	

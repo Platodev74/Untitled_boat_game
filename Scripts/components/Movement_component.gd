@@ -11,7 +11,10 @@ class_name MovementComponent extends Node
 var linear_damp : Vector2
 var angular_damp := 1
 var can_boost: bool = true
+var recalc:= 0
 
+func _ready() -> void:
+	Signals.connect("recalculate_player_speed", recalculate_speed)
 
 func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
 	if body == null or input_cmoponent == null:
@@ -23,6 +26,8 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 	else :
 		linear_damp = Vector2(0.005,0.005)
 	
+	if boost_just_pressed and can_boost:
+		Signals.recalculate_player_speed.emit(false)
 	
 	if boost_released:
 		apply_boost(delta,faced)
@@ -55,14 +60,25 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 # Boost
 func apply_boost(_delta,faced:float) -> void:
 	if can_boost:
-		body.velocity.x = cos(body.rotation) * faced * 8000
-		body.velocity.y = sin(body.rotation) * faced * 8000
+		body.velocity = Vector2(cos(body.rotation) * faced * 8000,sin(body.rotation) * faced * 8000)
+		var substract = Vector2(cos(body.rotation) * faced * 8000,sin(body.rotation) * faced * 8000)
 		await get_tree().process_frame
 		can_boost = false
+		Signals.recalculate_player_speed.emit(true)
 		await get_tree().create_timer(0.3).timeout
-		body.velocity *= 0.1
 		can_boost = true
 
+func recalculate_speed(value) -> void:
+	recalc += 1
+	if recalc:
+		await get_tree().create_timer(0.3).timeout
+		if recalc > 1:
+			recalc = 0
+			return
+		body.velocity *= 0.1
+		recalc = 0
+	else:
+		pass
 # Collision
 func wall_collision(force: Vector2) -> void:
 	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)

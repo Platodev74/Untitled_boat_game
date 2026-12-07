@@ -1,6 +1,8 @@
 extends Node
 
 signal spawn_protocol
+signal recalculate_player_speed
 
 func _ready() -> void:
-	pass
+	await get_tree().create_timer(4.0).timeout
+	#spawn_protocol.emit(20.0)

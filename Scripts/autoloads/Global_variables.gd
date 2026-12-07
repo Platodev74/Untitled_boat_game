@@ -12,7 +12,18 @@ const streams := {
 
 var world:= preload("res://Scenes/world.tscn")
 
+var level: float
 var time_scale:= 1.0
+
+var current_enemy_count: int:
+	set(value): 
+		current_enemy_count = value
+		if current_enemy_count == 0:
+			spawn_allowed = true
+
+var spawn_allowed: bool:
+	set(value): 
+		spawn_allowed = value
 
 func scene_changer(target:PackedScene) -> void:
 	get_tree().current_scene.call_deferred("queue_free")

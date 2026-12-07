@@ -8,7 +8,6 @@ func read_direction() -> void:
 	global_position = body.global_position + body.velocity.normalized()*100
 
 func wall_collision() -> void:
-	print(body.velocity)
 	movement_component.wall_collision(-body.velocity)
 
 func enemy_collision() -> void:
