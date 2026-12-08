@@ -12,11 +12,14 @@ var linear_damp : Vector2
 var angular_damp := 1
 var can_boost: bool = true
 var recalc:= 0
+var custom_delta:= 0.0
 
 func _ready() -> void:
 	Signals.connect("recalculate_player_speed", recalculate_speed)
 
 func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
+	custom_delta += delta * Global.time_scale
+	print(can_boost)
 	if body == null or input_cmoponent == null:
 		print("not BODY or INPUT_COMPONENT")
 		return
@@ -60,30 +63,39 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 # Boost
 func apply_boost(_delta,faced:float) -> void:
 	if can_boost:
-		body.velocity = Vector2(cos(body.rotation) * faced * 8000,sin(body.rotation) * faced * 8000)
-		var substract = Vector2(cos(body.rotation) * faced * 8000,sin(body.rotation) * faced * 8000)
+		body.velocity = Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000)
+		var substract = Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000)
 		await get_tree().process_frame
 		can_boost = false
 		Signals.recalculate_player_speed.emit(true)
-		await get_tree().create_timer(0.3).timeout
-		can_boost = true
 
 func recalculate_speed(value) -> void:
 	recalc += 1
 	if recalc:
-		await get_tree().create_timer(0.3).timeout
+		custom_delta = 0
+		timer(0.3)
+	else:
+		pass
+# Collision
+func wall_collision(force: Vector2) -> void:
+	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
+	Signals.recalculate_player_speed.emit(true)
+	body.animation_component.collision_particles()
+
+func enemy_collision(force: Vector2) -> void:
+	print("fg")
+	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
+	Signals.recalculate_player_speed.emit(true)
+	body.animation_component.collision_particles()
+
+func timer(value) -> void:
+	if custom_delta >= value:
+		can_boost = true
 		if recalc > 1:
 			recalc = 0
 			return
 		body.velocity *= 0.1
 		recalc = 0
 	else:
-		pass
-# Collision
-func wall_collision(force: Vector2) -> void:
-	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
-	body.animation_component.collision_particles()
-
-func enemy_collision(force: Vector2) -> void:
-	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
-	body.animation_component.collision_particles()
+		await get_tree().create_timer(0.01).timeout
+		timer(value)

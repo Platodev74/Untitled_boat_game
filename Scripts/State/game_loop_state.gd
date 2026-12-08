@@ -17,7 +17,7 @@ func Update(_delta: float) -> void:
 	if Global.spawn_allowed:
 		Global.level += 1
 		Global.spawn_allowed = false
-		if int(Global.level) % 10 and int(Global.level) != 1:
+		if (int(Global.level) % 10) == 0 and int(Global.level) != 1:
 			change_state.emit(self,"boss_state")
 			return
 		await get_tree().create_timer(1.0).timeout

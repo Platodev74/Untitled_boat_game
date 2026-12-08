@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://casmnuic02s4r" path="res://Scripts/ennemy.gd" id="1_1f0kj"]
 [ext_resource type="Script" uid="uid://cdfwp8w282xik" path="res://Scripts/components/Audio_component.gd" id="2_afpow"]
+[ext_resource type="Script" uid="uid://b5mx5decx4xat" path="res://Scripts/components/Health_component.gd" id="3_afpow"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_uo68r"]
 radius = 30.0
@@ -10,7 +11,7 @@ radial_segments = 16
 rings = 8
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7iy36"]
-radius = 30.0
+radius = 31.0
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kxvoi"]
 load_path = "res://.godot/imported/light.png-76d438f18d35078a970bfccb23aff12b.ctex"
@@ -21,6 +22,12 @@ speed = 500.0
 
 [node name="AudioComponent" type="Node" parent="." unique_id=1783978381]
 script = ExtResource("2_afpow")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1998813574]
+unique_name_in_owner = true
+script = ExtResource("3_afpow")
+max_health = 3.0
+metadata/_custom_type_script = "uid://b5mx5decx4xat"
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=228679850]
 mesh = SubResource("SphereMesh_uo68r")

@@ -37,7 +37,7 @@ func _physics_process(delta: float) -> void:
 func enemy_collision(area) -> void:
 	if movement_component.can_boost == false:
 		if area.get_parent().has_method("take_damage"):
-			area.get_parent().take_damage()
+			area.get_parent().take_damage(1)
 		direction_component.enemy_collision()
 
 func _on_boat_area_area_entered(area: Area2D) -> void:
