@@ -20,22 +20,24 @@ var submerge: bool
 var floater_1: bool
 var floater_2: bool
 var floater_3: bool
-var cann_boost:= true
+var can_boost_progress:= 100.0
 
 func _process(_delta: float) -> void:
 	animation_component.animate_sprite(submerge,input_component.move_dir)
 	animation_component.particles()
 
 func _physics_process(delta: float) -> void:
+	can_boost_progress = movement_component.second_custom_delta
 	input_component.update()
 	direction_component.read_direction()
 	movement_component.update(delta,input_component.boost_just_pressed, input_component.boost_pressed,input_component.boost_released,input_component.move_dir,input_component.last_dir)
 	target_component.move_camera(input_component.last_dir,delta)
-	if input_component.boost_released and movement_component.can_boost:
+	
+	if input_component.boost_released and movement_component.can_boost > 0 and movement_component.is_boosting == false:
 		audio_component.play_sound(Global.streams["boost"])
 
 func enemy_collision(area) -> void:
-	if movement_component.can_boost == false:
+	if movement_component.is_boosting == true:
 		if area.get_parent().has_method("take_damage"):
 			area.get_parent().take_damage(1)
 		direction_component.enemy_collision()

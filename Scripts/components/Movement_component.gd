@@ -10,16 +10,18 @@ class_name MovementComponent extends Node
 @export var buoyancy_force := 3000
 var linear_damp : Vector2
 var angular_damp := 1
-var can_boost: bool = true
+var can_boost:= 3
+var is_boosting:= false
 var recalc:= 0
 var custom_delta:= 0.0
+var second_custom_delta:= 0.0
 
 func _ready() -> void:
 	Signals.connect("recalculate_player_speed", recalculate_speed)
 
 func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
 	custom_delta += delta * Global.time_scale
-	print(can_boost)
+	second_custom_delta += delta * Global.time_scale
 	if body == null or input_cmoponent == null:
 		print("not BODY or INPUT_COMPONENT")
 		return
@@ -29,7 +31,7 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 	else :
 		linear_damp = Vector2(0.005,0.005)
 	
-	if boost_just_pressed and can_boost:
+	if boost_just_pressed and can_boost > 0:
 		Signals.recalculate_player_speed.emit(false)
 	
 	if boost_released:
@@ -62,11 +64,13 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 
 # Boost
 func apply_boost(_delta,faced:float) -> void:
-	if can_boost:
+	if can_boost > 0 and is_boosting == false:
 		body.velocity = Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000)
-		var substract = Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000)
 		await get_tree().process_frame
-		can_boost = false
+		is_boosting = true
+		can_boost -= 1
+		second_custom_delta = 0    
+		second_timer(0.3)
 		Signals.recalculate_player_speed.emit(true)
 
 func recalculate_speed(value) -> void:
@@ -83,14 +87,12 @@ func wall_collision(force: Vector2) -> void:
 	body.animation_component.collision_particles()
 
 func enemy_collision(force: Vector2) -> void:
-	print("fg")
 	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
 	Signals.recalculate_player_speed.emit(true)
 	body.animation_component.collision_particles()
 
 func timer(value) -> void:
 	if custom_delta >= value:
-		can_boost = true
 		if recalc > 1:
 			recalc = 0
 			return
@@ -99,3 +101,11 @@ func timer(value) -> void:
 	else:
 		await get_tree().create_timer(0.01).timeout
 		timer(value)
+
+func second_timer(value) -> void:
+	if second_custom_delta >= value:
+		is_boosting = false
+		can_boost += 1
+	else:
+		await get_tree().create_timer(0.01).timeout
+		second_timer(value)

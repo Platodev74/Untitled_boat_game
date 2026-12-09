@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://j05q61253ot3"]
 
-[ext_resource type="Script" uid="uid://casmnuic02s4r" path="res://Scripts/ennemy.gd" id="1_1f0kj"]
+[ext_resource type="Script" uid="uid://jnpnnl64fyu7" path="res://Scripts/components/Enemy_controller.gd" id="2_287tu"]
 [ext_resource type="Script" uid="uid://cdfwp8w282xik" path="res://Scripts/components/Audio_component.gd" id="2_afpow"]
 [ext_resource type="Script" uid="uid://b5mx5decx4xat" path="res://Scripts/components/Health_component.gd" id="3_afpow"]
 
@@ -16,9 +16,13 @@ radius = 31.0
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_kxvoi"]
 load_path = "res://.godot/imported/light.png-76d438f18d35078a970bfccb23aff12b.ctex"
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_nt6kv"]
+radius = 29.274563
+
 [node name="Enemy" type="CharacterBody2D" unique_id=2062461758 groups=["enemy"]]
-script = ExtResource("1_1f0kj")
-speed = 500.0
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("2_287tu")
 
 [node name="AudioComponent" type="Node" parent="." unique_id=1783978381]
 script = ExtResource("2_afpow")
@@ -26,7 +30,6 @@ script = ExtResource("2_afpow")
 [node name="HealthComponent" type="Node" parent="." unique_id=1998813574]
 unique_name_in_owner = true
 script = ExtResource("3_afpow")
-max_health = 3.0
 metadata/_custom_type_script = "uid://b5mx5decx4xat"
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=228679850]
@@ -37,14 +40,13 @@ mesh = SubResource("SphereMesh_uo68r")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy_area" unique_id=19853010]
 shape = SubResource("CircleShape2D_7iy36")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1119971088]
-
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1319714514]
 blend_mode = 2
 texture = SubResource("CompressedTexture2D_kxvoi")
 texture_scale = 0.25
 
 [node name="take_damage" type="CPUParticles2D" parent="." unique_id=1778087273]
+unique_name_in_owner = true
 emitting = false
 amount = 32
 lifetime = 0.25
@@ -61,4 +63,5 @@ initial_velocity_max = 291.44
 scale_amount_min = 1.39
 scale_amount_max = 15.8
 
-[connection signal="screen_entered" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1187727201]
+shape = SubResource("CircleShape2D_nt6kv")

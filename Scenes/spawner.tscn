@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://drp7vwaytry8w"]
 
-[ext_resource type="Script" uid="uid://xi6to10wabuq" path="res://Scripts/spawner.gd" id="1_rru6u"]
+[ext_resource type="Script" uid="uid://xi6to10wabuq" path="res://Scripts/Spawners/spawner.gd" id="1_rru6u"]
 
 [sub_resource type="Curve" id="Curve_cd2ns"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.9308511, 0.47191018), -2.0369167, -2.0369167, 0, 0, Vector2(1, 0), -18.588789, 0.0, 0, 0]

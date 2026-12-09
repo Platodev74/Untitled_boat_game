@@ -11,5 +11,4 @@ func wall_collision() -> void:
 	movement_component.wall_collision(-body.velocity)
 
 func enemy_collision() -> void:
-	collision_particles.emitting = true
 	movement_component.enemy_collision(-body.velocity)

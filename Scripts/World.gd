@@ -2,6 +2,7 @@ extends Node2D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	print(Global.enemies["simple"]["speed"])
 	Global.level = 0
 	Global.spawn_allowed = true
 

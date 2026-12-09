@@ -10,7 +10,6 @@ func spawn_protocol(level) -> void:
 	await get_tree().create_timer(1.0).timeout
 	
 	for i in clamp(level * 5,10,100):
-		print(i)
 		if i > spawn_array.size() - 1:
 			return
 		spawn_array[i].spawn()

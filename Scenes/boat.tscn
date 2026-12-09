@@ -48,11 +48,11 @@ stream_0/stream = ExtResource("12_qxi3q")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
 shader = ExtResource("7_146tp")
-shader_parameter/pixel_size = 0.10000000149012
-shader_parameter/bar_count = 450.0
-shader_parameter/bar_opacity = 0.0
+shader_parameter/pixel_size = 2.20000003278264
+shader_parameter/bar_count = 414.0
+shader_parameter/bar_opacity = 0.20000000298024
 shader_parameter/saturation = 1.0
-shader_parameter/lightness = 1.05
+shader_parameter/lightness = 1.0000000149012
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tecsj"]
 atlas = ExtResource("2_f3cgj")
@@ -298,8 +298,10 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_5dqy6")
 
 [node name="Shader" type="CanvasLayer" parent="." unique_id=1010118539]
+layer = 4
 
 [node name="Control" type="Control" parent="Shader" unique_id=1106054528]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -308,6 +310,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="shader_texture" type="ColorRect" parent="Shader/Control" unique_id=987348613]
+visible = false
 material = SubResource("ShaderMaterial_nt2xy")
 layout_mode = 1
 anchors_preset = 15

@@ -9,8 +9,12 @@
 [ext_resource type="Texture2D" uid="uid://umxehheej1x5" path="res://Textures/Background.png" id="4_2hewq"]
 [ext_resource type="Script" uid="uid://dpra5b6qxamey" path="res://Scripts/State/boss_state.gd" id="4_ikia7"]
 [ext_resource type="Texture2D" uid="uid://cx0emafy875e2" path="res://Textures/Water_reflect.png" id="5_x4www"]
-[ext_resource type="Script" uid="uid://7rrbi207jn7r" path="res://Scripts/spawn_manager.gd" id="7_8hplx"]
+[ext_resource type="Script" uid="uid://7rrbi207jn7r" path="res://Scripts/Spawners/spawn_manager.gd" id="7_8hplx"]
 [ext_resource type="PackedScene" uid="uid://drp7vwaytry8w" path="res://Scenes/spawner.tscn" id="8_ouqwd"]
+[ext_resource type="Texture2D" uid="uid://c1637r8iaytpn" path="res://Textures/progress_bar_under.png" id="10_e0ngr"]
+[ext_resource type="Script" uid="uid://cacove5x7hewh" path="res://Scripts/UI/UI.gd" id="10_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://dkk2744scpton" path="res://Textures/progress_bar_over.png" id="11_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://b215nkkpja8rn" path="res://Textures/progress_bar_progress.png" id="12_hgpy0"]
 
 [sub_resource type="Gradient" id="Gradient_e0ngr"]
 colors = PackedColorArray(0, 0, 0, 1, 0.9122873, 0.91228944, 0.9122889, 1)
@@ -108,6 +112,7 @@ script = ExtResource("2_5u4b6")
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="Boat" parent="." unique_id=1753119533 instance=ExtResource("1_k2pmg")]
+unique_name_in_owner = true
 position = Vector2(5, -185)
 
 [node name="Water" type="CanvasLayer" parent="." unique_id=2041976939]
@@ -256,15 +261,38 @@ shape = SubResource("RectangleShape2D_qq5gn")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1559461916]
 layer = 3
+script = ExtResource("10_kn0ld")
 
 [node name="Level_UI" type="Control" parent="UI" unique_id=738598819]
-visible = false
+unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="boost_bar" type="TextureProgressBar" parent="UI/Level_UI" unique_id=1106659586]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(700, 50)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+step = 2.0
+value = 44.0
+nine_patch_stretch = true
+texture_under = ExtResource("10_e0ngr")
+texture_over = ExtResource("11_kn0ld")
+texture_progress = ExtResource("12_hgpy0")
 
 [node name="Boss_UI" type="Control" parent="UI" unique_id=1000933344]
 unique_name_in_owner = true
