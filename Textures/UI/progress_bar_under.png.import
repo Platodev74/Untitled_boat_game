@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c31y6jjlukyw6"
-path="res://.godot/imported/button.png-3ff245080c3c689ce57d2b949f5dc3ee.ctex"
+uid="uid://c1637r8iaytpn"
+path="res://.godot/imported/progress_bar_under.png-0121d2fd1bf5936ed30f9f8449929e84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/button.png"
-dest_files=["res://.godot/imported/button.png-3ff245080c3c689ce57d2b949f5dc3ee.ctex"]
+source_file="res://Textures/UI/progress_bar_under.png"
+dest_files=["res://.godot/imported/progress_bar_under.png-0121d2fd1bf5936ed30f9f8449929e84.ctex"]
 
 [params]
 

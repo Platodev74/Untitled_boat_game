@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b26c0h5hhggd5"
-path="res://.godot/imported/hewoo.png-9fc020ea46d3f1d8f875be06352af979.ctex"
+uid="uid://cs1rffjoa0njr"
+path="res://.godot/imported/quit.png-b0d2c8d4f210b0af9409bf34c8ece667.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Textures/hewoo.png"
-dest_files=["res://.godot/imported/hewoo.png-9fc020ea46d3f1d8f875be06352af979.ctex"]
+source_file="res://Textures/UI/quit.png"
+dest_files=["res://.godot/imported/quit.png-b0d2c8d4f210b0af9409bf34c8ece667.ctex"]
 
 [params]
 

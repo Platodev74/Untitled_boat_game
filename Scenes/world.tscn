@@ -11,10 +11,12 @@
 [ext_resource type="Texture2D" uid="uid://cx0emafy875e2" path="res://Textures/Water_reflect.png" id="5_x4www"]
 [ext_resource type="Script" uid="uid://7rrbi207jn7r" path="res://Scripts/Spawners/spawn_manager.gd" id="7_8hplx"]
 [ext_resource type="PackedScene" uid="uid://drp7vwaytry8w" path="res://Scenes/spawner.tscn" id="8_ouqwd"]
-[ext_resource type="Texture2D" uid="uid://c1637r8iaytpn" path="res://Textures/progress_bar_under.png" id="10_e0ngr"]
+[ext_resource type="Texture2D" uid="uid://c1637r8iaytpn" path="res://Textures/UI/progress_bar_under.png" id="10_e0ngr"]
 [ext_resource type="Script" uid="uid://cacove5x7hewh" path="res://Scripts/UI/UI.gd" id="10_kn0ld"]
-[ext_resource type="Texture2D" uid="uid://dkk2744scpton" path="res://Textures/progress_bar_over.png" id="11_kn0ld"]
-[ext_resource type="Texture2D" uid="uid://b215nkkpja8rn" path="res://Textures/progress_bar_progress.png" id="12_hgpy0"]
+[ext_resource type="Texture2D" uid="uid://dkk2744scpton" path="res://Textures/UI/progress_bar_over.png" id="11_kn0ld"]
+[ext_resource type="Texture2D" uid="uid://b215nkkpja8rn" path="res://Textures/UI/progress_bar_progress.png" id="12_hgpy0"]
+[ext_resource type="Texture2D" uid="uid://chkl3e08yk2x8" path="res://Textures/UI/over_2.png" id="12_t2t4p"]
+[ext_resource type="Texture2D" uid="uid://cjbw4m5iha5hp" path="res://Textures/UI/progress_2.png" id="13_0pcbe"]
 
 [sub_resource type="Gradient" id="Gradient_e0ngr"]
 colors = PackedColorArray(0, 0, 0, 1, 0.9122873, 0.91228944, 0.9122889, 1)
@@ -164,6 +166,7 @@ follow_viewport_enabled = true
 
 [node name="Wall" type="AnimatableBody2D" parent="Walls" unique_id=970190919 groups=["walls"]]
 position = Vector2(-6404, -1)
+collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Walls/Wall" unique_id=283831071]
 modulate = Color(0.273873, 0.273873, 0.273873, 1)
@@ -200,6 +203,7 @@ z_index = 8
 position = Vector2(-5790, -12440)
 rotation = 1.5708
 scale = Vector2(1, 1.76)
+collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Walls/Wall2" unique_id=2055317884]
 modulate = Color(0.27451, 0.27451, 0.27451, 1)
@@ -231,6 +235,7 @@ shape = SubResource("RectangleShape2D_jxxy1")
 [node name="Wall3" type="AnimatableBody2D" parent="Walls" unique_id=911082112 groups=["walls"]]
 position = Vector2(9490, -23449)
 rotation = 3.14159
+collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="Walls/Wall3" unique_id=1053834441]
 modulate = Color(0.27451, 0.27451, 0.27451, 1)
@@ -272,21 +277,35 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="boost_bar" type="TextureProgressBar" parent="UI/Level_UI" unique_id=1106659586]
-unique_name_in_owner = true
-texture_filter = 1
-custom_minimum_size = Vector2(700, 50)
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Level_UI" unique_id=1576326302]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
+offset_left = -350.0
+offset_top = -50.0
+offset_right = 350.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/separation = -5
+
+[node name="boost_charge" type="TextureProgressBar" parent="UI/Level_UI/VBoxContainer" unique_id=948141744]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(140, 25)
+layout_mode = 2
+nine_patch_stretch = true
+texture_under = ExtResource("10_e0ngr")
+texture_over = ExtResource("12_t2t4p")
+texture_progress = ExtResource("13_0pcbe")
+
+[node name="boost_bar" type="TextureProgressBar" parent="UI/Level_UI/VBoxContainer" unique_id=1106659586]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(700, 50)
+layout_mode = 2
 step = 2.0
 value = 44.0
 nine_patch_stretch = true

@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://bffcyb2clqwow"]
 
 [ext_resource type="Script" uid="uid://uesbkc4y2nhl" path="res://Scripts/boat.gd" id="1_2yvi6"]
-[ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/sprPlayer_strip16.png" id="2_f3cgj"]
+[ext_resource type="Texture2D" uid="uid://672n3wsf0l0p" path="res://Textures/characters/sprPlayer_strip16.png" id="2_f3cgj"]
 [ext_resource type="Script" uid="uid://gkk2mpvpno7v" path="res://Scripts/components/Animation_component.gd" id="2_rjekg"]
 [ext_resource type="Script" uid="uid://w1womjx5r13l" path="res://Scripts/components/Input_component.gd" id="3_5m5w5"]
 [ext_resource type="Script" uid="uid://cbay5j2hfk02l" path="res://Scripts/components/Movement_component.gd" id="4_djih3"]
@@ -251,6 +251,7 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [node name="Boat" type="CharacterBody2D" unique_id=1753119533 groups=["player"]]
+collision_mask = 2
 script = ExtResource("1_2yvi6")
 
 [node name="AnimationComponent" type="Node" parent="." unique_id=1340821198 node_paths=PackedStringArray("body", "sprite")]
@@ -334,7 +335,6 @@ rotation = 1.5708
 shape = SubResource("CapsuleShape2D_pjnma")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=943230382]
-visible = false
 position = Vector2(0.815, -7.95)
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_kfept")

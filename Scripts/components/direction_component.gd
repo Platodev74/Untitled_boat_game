@@ -10,5 +10,5 @@ func read_direction() -> void:
 func wall_collision() -> void:
 	movement_component.wall_collision(-body.velocity)
 
-func enemy_collision() -> void:
-	movement_component.enemy_collision(-body.velocity)
+func enemy_collision(area_pos) -> void:
+	movement_component.enemy_collision(body.global_position - area_pos)

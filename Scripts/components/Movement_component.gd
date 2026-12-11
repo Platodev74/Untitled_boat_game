@@ -10,7 +10,7 @@ class_name MovementComponent extends Node
 @export var buoyancy_force := 3000
 var linear_damp : Vector2
 var angular_damp := 1
-var can_boost:= 3
+var can_boost:= 3.0
 var is_boosting:= false
 var recalc:= 0
 var custom_delta:= 0.0
@@ -22,6 +22,7 @@ func _ready() -> void:
 func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_released:bool,direction:float,faced:float) -> void:
 	custom_delta += delta * Global.time_scale
 	second_custom_delta += delta * Global.time_scale
+	
 	if body == null or input_cmoponent == null:
 		print("not BODY or INPUT_COMPONENT")
 		return
@@ -30,6 +31,9 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 		linear_damp = Vector2(0.05,0.05)
 	else :
 		linear_damp = Vector2(0.005,0.005)
+	
+	if body.submerge == true:
+		can_boost = 3
 	
 	if boost_just_pressed and can_boost > 0:
 		Signals.recalculate_player_speed.emit(false)
@@ -70,14 +74,14 @@ func apply_boost(_delta,faced:float) -> void:
 		is_boosting = true
 		can_boost -= 1
 		second_custom_delta = 0    
-		second_timer(0.3)
+		second_timer(0.2)
 		Signals.recalculate_player_speed.emit(true)
 
 func recalculate_speed(value) -> void:
 	recalc += 1
 	if recalc:
 		custom_delta = 0
-		timer(0.3)
+		timer(0.2)
 	else:
 		pass
 # Collision
@@ -87,7 +91,7 @@ func wall_collision(force: Vector2) -> void:
 	body.animation_component.collision_particles()
 
 func enemy_collision(force: Vector2) -> void:
-	body.velocity = force.normalized() * clamp(force.length(), 200, 2000) #* clamp(body.velocity.length()*0.5, 0, 10)
+	body.velocity = force.normalized() * 3000 * Global.time_scale
 	Signals.recalculate_player_speed.emit(true)
 	body.animation_component.collision_particles()
 
@@ -105,7 +109,6 @@ func timer(value) -> void:
 func second_timer(value) -> void:
 	if second_custom_delta >= value:
 		is_boosting = false
-		can_boost += 1
 	else:
 		await get_tree().create_timer(0.01).timeout
 		second_timer(value)

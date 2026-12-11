@@ -21,6 +21,7 @@ var floater_1: bool
 var floater_2: bool
 var floater_3: bool
 var can_boost_progress:= 100.0
+var hits: int
 
 func _process(_delta: float) -> void:
 	animation_component.animate_sprite(submerge,input_component.move_dir)
@@ -37,10 +38,18 @@ func _physics_process(delta: float) -> void:
 		audio_component.play_sound(Global.streams["boost"])
 
 func enemy_collision(area) -> void:
+	var area_pos = area.global_position
 	if movement_component.is_boosting == true:
+		movement_component.can_boost += 1
+		hits += 1
+		if hits >= 4:
+			hits = 0
+			movement_component.can_boost += 1
 		if area.get_parent().has_method("take_damage"):
 			area.get_parent().take_damage(1)
-		direction_component.enemy_collision()
+		direction_component.enemy_collision(area_pos)
+	else:
+		direction_component.enemy_collision(area_pos)
 
 func _on_boat_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("water"):
