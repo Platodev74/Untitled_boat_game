@@ -17,7 +17,7 @@ radius = 31.0
 load_path = "res://.godot/imported/light.png-76d438f18d35078a970bfccb23aff12b.ctex"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_nt6kv"]
-radius = 29.274563
+radius = 26.019224
 
 [node name="Enemy" type="CharacterBody2D" unique_id=2062461758 groups=["enemy"]]
 collision_layer = 2
@@ -35,7 +35,7 @@ metadata/_custom_type_script = "uid://b5mx5decx4xat"
 [node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=228679850]
 mesh = SubResource("SphereMesh_uo68r")
 
-[node name="Enemy_area" type="Area2D" parent="." unique_id=1544876171]
+[node name="Enemy_area" type="Area2D" parent="." unique_id=1544876171 groups=["enemy"]]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Enemy_area" unique_id=19853010]
 shape = SubResource("CircleShape2D_7iy36")
@@ -65,3 +65,5 @@ scale_amount_max = 15.8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1187727201]
 shape = SubResource("CircleShape2D_nt6kv")
+
+[connection signal="area_entered" from="Enemy_area" to="." method="_on_enemy_area_area_entered"]

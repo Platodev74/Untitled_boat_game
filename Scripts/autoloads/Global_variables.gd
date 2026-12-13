@@ -10,8 +10,9 @@ const streams := {
 "upgrade":preload("res://Audio/upgrade.wav"),
 "wall_hit":preload("res://Audio/wall_hit.wav")}
 
+var current_sounds:= 0.0
 const enemies := {
-"simple": {"speed": 300.0, "max_health": 3.0}
+"simple": {"speed": 30000.0, "max_health": 3.0}
 }
 
 var world:= preload("res://Scenes/world.tscn")

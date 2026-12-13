@@ -15,6 +15,8 @@ extends CharacterBody2D
 @onready var collision_particles: CPUParticles2D = %Collision_particles
 @onready var boost_particles: CPUParticles2D = %Boost_particles
 @onready var sfx: AudioStreamPlayer = %Sfx
+@onready var boost_particles_2: CPUParticles2D = %Boost_particles2
+
 
 var submerge: bool
 var floater_1: bool
@@ -23,9 +25,10 @@ var floater_3: bool
 var can_boost_progress:= 100.0
 var hits: int
 
-func _process(_delta: float) -> void:
+
+func _process(delta: float) -> void:
 	animation_component.animate_sprite(submerge,input_component.move_dir)
-	animation_component.particles()
+	animation_component.particles(delta, movement_component.is_boosting)
 
 func _physics_process(delta: float) -> void:
 	can_boost_progress = movement_component.second_custom_delta

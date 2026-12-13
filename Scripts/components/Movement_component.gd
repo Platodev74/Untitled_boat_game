@@ -69,7 +69,7 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 # Boost
 func apply_boost(_delta,faced:float) -> void:
 	if can_boost > 0 and is_boosting == false:
-		body.velocity = Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000)
+		body.velocity = 1.5*Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000)
 		await get_tree().process_frame
 		is_boosting = true
 		can_boost -= 1
