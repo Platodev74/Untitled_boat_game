@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cbay5j2hfk02l" path="res://Scripts/components/Movement_component.gd" id="4_djih3"]
 [ext_resource type="Script" uid="uid://rssstm4hud3p" path="res://Scripts/components/Target_component.gd" id="5_ckj4u"]
 [ext_resource type="Script" uid="uid://cdfwp8w282xik" path="res://Scripts/components/Audio_component.gd" id="5_v2fnk"]
+[ext_resource type="Script" uid="uid://b5mx5decx4xat" path="res://Scripts/components/Health_component.gd" id="6_2e7cs"]
 [ext_resource type="Script" uid="uid://voa1vxpx72nl" path="res://Scripts/components/direction_component.gd" id="6_va8sw"]
 [ext_resource type="Shader" uid="uid://dwwu6xny6iou" path="res://Shaders/camera.gdshader" id="7_146tp"]
 [ext_resource type="Script" uid="uid://8cpnuer7835r" path="res://Scripts/camera.gd" id="7_dg4y5"]
@@ -265,6 +266,10 @@ rotate_factor = 4.0
 [node name="AudioComponent" type="Node" parent="." unique_id=450693554]
 unique_name_in_owner = true
 script = ExtResource("5_v2fnk")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=739865506]
+script = ExtResource("6_2e7cs")
+metadata/_custom_type_script = "uid://b5mx5decx4xat"
 
 [node name="TargetComponent" type="Node2D" parent="." unique_id=964015140 node_paths=PackedStringArray("body")]
 unique_name_in_owner = true

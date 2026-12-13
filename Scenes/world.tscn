@@ -297,6 +297,21 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/separation = -5
 
+[node name="Life" type="MarginContainer" parent="UI/Level_UI/VBoxContainer" unique_id=620654229]
+layout_mode = 2
+theme_override_constants/margin_bottom = 6
+
+[node name="life" type="Label" parent="UI/Level_UI/VBoxContainer/Life" unique_id=1817003572]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_constants/outline_size = 40
+theme_override_fonts/font = ExtResource("16_0pcbe")
+theme_override_font_sizes/font_size = 100
+text = "100"
+
 [node name="boost_charge" type="TextureProgressBar" parent="UI/Level_UI/VBoxContainer" unique_id=948141744]
 unique_name_in_owner = true
 texture_filter = 1
@@ -336,6 +351,7 @@ custom_minimum_size = Vector2(325, 100)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("16_0pcbe")
+theme_override_font_sizes/font_size = 100
 text = "100"
 horizontal_alignment = 1
 uppercase = true

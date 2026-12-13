@@ -7,10 +7,12 @@ extends CanvasLayer
 @onready var boss_ui: Control = %Boss_UI
 @onready var boat: CharacterBody2D = %Boat
 @onready var score_text = score.text
+@onready var life: Label = %life
 
 @export var curve: Curve
 
 var juice:= false
+var juice_meter:= 0.0
 var sample:= 0.0
 
 # Called when the node enters the scene tree for the first time.
@@ -35,7 +37,9 @@ func _process(delta: float) -> void:
 	
 	score.set("theme_override_font_sizes/font_size", (curve.sample(sample) + 1) * 75)
 	score.text = str(int(Global.score))
+	
+	life.text = str(int(boat.health_component.health))
 
 func score_juice(increment) -> void:
-	print("D")
+	juice_meter += 1
 	juice = true
