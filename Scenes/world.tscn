@@ -18,6 +18,8 @@
 [ext_resource type="Texture2D" uid="uid://chkl3e08yk2x8" path="res://Textures/UI/over_2.png" id="12_t2t4p"]
 [ext_resource type="Texture2D" uid="uid://cjbw4m5iha5hp" path="res://Textures/UI/progress_2.png" id="13_0pcbe"]
 [ext_resource type="FontFile" uid="uid://xl4vlu1avrcw" path="res://PressStart2P-Regular.ttf" id="16_0pcbe"]
+[ext_resource type="Script" uid="uid://bwqof2bvfd3jd" path="res://Scenes/audio_stream_player.gd" id="19_axeuq"]
+[ext_resource type="AudioStream" uid="uid://cwu4dxkefar6y" path="res://Audio/mondamusic-retro-arcade-game-music-512837.mp3" id="20_yq1aw"]
 
 [sub_resource type="Gradient" id="Gradient_e0ngr"]
 colors = PackedColorArray(0, 0, 0, 1, 0.9122873, 0.91228944, 0.9122889, 1)
@@ -350,6 +352,7 @@ texture_filter = 1
 custom_minimum_size = Vector2(325, 100)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("16_0pcbe")
 theme_override_font_sizes/font_size = 100
 text = "100"
@@ -373,6 +376,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 48
 text = "BOSS"
 label_settings = SubResource("LabelSettings_nt6kv")
 uppercase = true
@@ -474,3 +479,10 @@ position = Vector2(1001, -9140)
 
 [node name="Spawner21" parent="Light_affect/Spawner_manager" unique_id=1121066709 groups=["spawner"] instance=ExtResource("8_ouqwd")]
 position = Vector2(-3599, -5122)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1773031484]
+stream = ExtResource("20_yq1aw")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+script = ExtResource("19_axeuq")

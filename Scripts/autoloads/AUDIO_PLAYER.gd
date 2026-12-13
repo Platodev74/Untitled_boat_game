@@ -12,7 +12,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	volume_db = clamp(initial_volume * Global.current_sounds / 5,-30,-5)
-	pitch_scale = initial_pitch * Global.time_scale
+	pitch_scale = clamp(initial_pitch * Global.time_scale,0.75,2)
 
 func setter(_stream) -> void:
 	stream = _stream
