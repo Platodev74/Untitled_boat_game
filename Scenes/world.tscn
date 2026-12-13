@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://b215nkkpja8rn" path="res://Textures/UI/progress_bar_progress.png" id="12_hgpy0"]
 [ext_resource type="Texture2D" uid="uid://chkl3e08yk2x8" path="res://Textures/UI/over_2.png" id="12_t2t4p"]
 [ext_resource type="Texture2D" uid="uid://cjbw4m5iha5hp" path="res://Textures/UI/progress_2.png" id="13_0pcbe"]
+[ext_resource type="FontFile" uid="uid://xl4vlu1avrcw" path="res://PressStart2P-Regular.ttf" id="16_0pcbe"]
 
 [sub_resource type="Gradient" id="Gradient_e0ngr"]
 colors = PackedColorArray(0, 0, 0, 1, 0.9122873, 0.91228944, 0.9122889, 1)
@@ -85,6 +86,10 @@ size = Vector2(6767.03, 29811)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qq5gn"]
 size = Vector2(6747.03, 29811)
+
+[sub_resource type="Curve" id="Curve_0pcbe"]
+_data = [Vector2(0, 0), 0.0, 8.575283, 0, 0, Vector2(0.3537736, 1), 0.0, 0.0, 0, 0, Vector2(0.6320755, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -6.550568, -0.056714505, 0, 0]
+point_count = 4
 
 [sub_resource type="LabelSettings" id="LabelSettings_nt6kv"]
 font_size = 452
@@ -267,6 +272,7 @@ shape = SubResource("RectangleShape2D_qq5gn")
 [node name="UI" type="CanvasLayer" parent="." unique_id=1559461916]
 layer = 3
 script = ExtResource("10_kn0ld")
+curve = SubResource("Curve_0pcbe")
 
 [node name="Level_UI" type="Control" parent="UI" unique_id=738598819]
 unique_name_in_owner = true
@@ -312,6 +318,27 @@ nine_patch_stretch = true
 texture_under = ExtResource("10_e0ngr")
 texture_over = ExtResource("11_kn0ld")
 texture_progress = ExtResource("12_hgpy0")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/Level_UI" unique_id=854448198]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 14
+
+[node name="score" type="Label" parent="UI/Level_UI/MarginContainer" unique_id=1388854477]
+texture_filter = 1
+custom_minimum_size = Vector2(325, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("16_0pcbe")
+text = "100"
+horizontal_alignment = 1
+uppercase = true
 
 [node name="Boss_UI" type="Control" parent="UI" unique_id=1000933344]
 unique_name_in_owner = true

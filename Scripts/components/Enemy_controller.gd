@@ -16,6 +16,7 @@ func _ready() -> void:
 	target = get_tree().get_first_node_in_group("player")
 
 func take_damage(value) -> void:
+	Global.score += 5
 	damage_particles.emitting = true
 	health_component.lose_health(value)
 	if health_component.health <= 0:
@@ -29,6 +30,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _exit_tree() -> void:
+	Global.score += 20
 	Global.current_enemy_count -= 1
 
 

@@ -300,7 +300,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="shader_texture" type="ColorRect" parent="Shader/Control" unique_id=987348613]
-visible = false
 material = SubResource("ShaderMaterial_nt2xy")
 layout_mode = 1
 anchors_preset = 15
@@ -458,12 +457,6 @@ hue_variation_curve = SubResource("Curve_lfqjd")
 [node name="Sfx" type="AudioStreamPlayer" parent="." unique_id=1769995334]
 unique_name_in_owner = true
 volume_db = -5.851
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=316237327]
-visible = false
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(1, 0.8039216, 0.7058824, 1)
 
 [node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=962709287]
 current = true
