@@ -20,6 +20,7 @@ load_path = "res://.godot/imported/light.png-76d438f18d35078a970bfccb23aff12b.ct
 radius = 26.019224
 
 [node name="Enemy" type="CharacterBody2D" unique_id=2062461758 groups=["enemy"]]
+scale = Vector2(1.25, 1.25)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("2_287tu")
