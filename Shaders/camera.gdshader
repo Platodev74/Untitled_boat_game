@@ -25,34 +25,26 @@ void fragment() {
 	vec2 uncentered_uv = (warped_uv+1.0)/2.0;
 	vec2 final_uv = mix(uv,uncentered_uv,distance(vec2(0.5),uv)/10.0);
 	
-	vec4 color = textureLod(screen_texture,final_uv,0.15);
+	vec4 color = textureLod(screen_texture,final_uv,0.0);
 	color.rgb = mix(color.rgb,color.rgb*vec3(pow(pow(sin(final_uv.y*bar_count),2.0),0.5)),bar_opacity);
-	
+	/*
+	if (final_uv.x > 0.98){
+		color.rgb = vec3(1.0);
+	}
+	if (final_uv.y > 0.98){
+		color.rgb = vec3(1.0);
+	}
+	if (final_uv.x < 0.02){
+		color.rgb = vec3(1.0);
+	}
+	if (final_uv.y < 0.02){
+		color.rgb = vec3(1.0);
+	}
+	*/
 	color.rgb = mix(color.rgb,vec3(0.0),pow(final_uv.x,20.0));
 	color.rgb = mix(color.rgb,vec3(0.0),pow(final_uv.y,20.0));
 	color.rgb = mix(color.rgb,vec3(0.0),pow(1.0-final_uv.x,20.0));
 	color.rgb = mix(color.rgb,vec3(0.0),pow(1.0-final_uv.y,20.0));
-	
-	if (final_uv.x > 1.0){
-		color.x = 0.0;
-		color.y = 0.0;
-		color.z = 0.0;
-	}
-	if (final_uv.y > 1.0){
-		color.x = 0.0;
-		color.y = 0.0;
-		color.z = 0.0;
-	}
-	if (final_uv.x < 0.0){
-		color.x = 0.0;
-		color.y = 0.0;
-		color.z = 0.0;
-	}
-	if (final_uv.y < 0.0){
-		color.x = 0.0;
-		color.y = 0.0;
-		color.z = 0.0;
-	}
 	
 	COLOR = color;
 	

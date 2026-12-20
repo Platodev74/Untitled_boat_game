@@ -182,7 +182,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/Level_UI" unique_id=1576326302]
+[node name="MarginContainer2" type="MarginContainer" parent="UI/Level_UI" unique_id=1948106927]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -190,17 +190,21 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -350.0
-offset_top = -50.0
+offset_top = -151.0
 offset_right = 350.0
 grow_horizontal = 2
 grow_vertical = 0
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Level_UI/MarginContainer2" unique_id=1576326302]
+layout_mode = 2
 theme_override_constants/separation = -5
 
-[node name="Life" type="MarginContainer" parent="UI/Level_UI/VBoxContainer" unique_id=620654229]
+[node name="Life" type="MarginContainer" parent="UI/Level_UI/MarginContainer2/VBoxContainer" unique_id=620654229]
 layout_mode = 2
 theme_override_constants/margin_bottom = 6
 
-[node name="life" type="Label" parent="UI/Level_UI/VBoxContainer/Life" unique_id=1817003572]
+[node name="life" type="Label" parent="UI/Level_UI/MarginContainer2/VBoxContainer/Life" unique_id=1817003572]
 unique_name_in_owner = true
 texture_filter = 1
 layout_mode = 2
@@ -215,7 +219,7 @@ theme_override_fonts/font = ExtResource("16_0pcbe")
 theme_override_font_sizes/font_size = 80
 text = "100"
 
-[node name="boost_charge" type="TextureProgressBar" parent="UI/Level_UI/VBoxContainer" unique_id=948141744]
+[node name="boost_charge" type="TextureProgressBar" parent="UI/Level_UI/MarginContainer2/VBoxContainer" unique_id=948141744]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(140, 25)
@@ -225,7 +229,7 @@ texture_under = ExtResource("10_e0ngr")
 texture_over = ExtResource("12_t2t4p")
 texture_progress = ExtResource("13_0pcbe")
 
-[node name="boost_bar" type="TextureProgressBar" parent="UI/Level_UI/VBoxContainer" unique_id=1106659586]
+[node name="boost_bar" type="TextureProgressBar" parent="UI/Level_UI/MarginContainer2/VBoxContainer" unique_id=1106659586]
 unique_name_in_owner = true
 texture_filter = 1
 custom_minimum_size = Vector2(700, 50)
@@ -246,7 +250,7 @@ offset_left = -20.0
 offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
-theme_override_constants/margin_top = 14
+theme_override_constants/margin_top = 20
 
 [node name="score" type="Label" parent="UI/Level_UI/MarginContainer" unique_id=1388854477]
 texture_filter = 1
@@ -272,8 +276,8 @@ offset_left = -85.0
 offset_top = -85.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
 [node name="enemies_remaining" type="Label" parent="UI/Level_UI/Enemies_remaining" unique_id=608615602]
 layout_mode = 2
@@ -308,7 +312,7 @@ label_settings = SubResource("LabelSettings_nt6kv")
 uppercase = true
 
 [node name="Walls" type="CanvasLayer" parent="." unique_id=435387514]
-layer = 3
+layer = 2
 follow_viewport_enabled = true
 
 [node name="Wall" type="AnimatableBody2D" parent="Walls" unique_id=970190919 groups=["walls"]]
@@ -515,3 +519,103 @@ autoplay = true
 bus = &"Music"
 parameters/looping = true
 script = ExtResource("19_axeuq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=377127536]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=808493140]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="CanvasLayer/Control" unique_id=267922091]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/Control" unique_id=1837014389]
+layout_mode = 0
+offset_right = 175.0
+offset_bottom = 40.0
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/Control" unique_id=2062010416]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 215.0
+offset_bottom = 40.0
+rotation = 1.5707964
+
+[node name="Control2" type="Control" parent="CanvasLayer/Control" unique_id=1671483311]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+rotation = -1.5707964
+pivot_offset = Vector2(20, 20)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/Control2" unique_id=2074644165]
+layout_mode = 0
+offset_right = 175.0
+offset_bottom = 40.0
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/Control2" unique_id=2024017419]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 215.0
+offset_bottom = 40.0
+rotation = 1.5707964
+
+[node name="Control3" type="Control" parent="CanvasLayer/Control" unique_id=502359052]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+rotation = -3.1415927
+pivot_offset = Vector2(20, 20)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/Control3" unique_id=385546620]
+layout_mode = 0
+offset_right = 175.0
+offset_bottom = 40.0
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/Control3" unique_id=936739990]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 215.0
+offset_bottom = 40.0
+rotation = 1.5707964
+
+[node name="Control4" type="Control" parent="CanvasLayer/Control" unique_id=1698653484]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+rotation = 1.5707964
+pivot_offset = Vector2(20, 20)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control/Control4" unique_id=1775821273]
+layout_mode = 0
+offset_right = 175.0
+offset_bottom = 40.0
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control/Control4" unique_id=989102013]
+layout_mode = 0
+offset_left = 40.0
+offset_right = 215.0
+offset_bottom = 40.0
+rotation = 1.5707964

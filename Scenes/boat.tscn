@@ -15,21 +15,13 @@
 [ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="8_w72bd"]
 [ext_resource type="Shader" uid="uid://cu0qiaabnoh8r" path="res://Shaders/new_shader.tres" id="16_skbjf"]
 
-[sub_resource type="Curve" id="Curve_lkxts"]
-_data = [Vector2(0, 0), 0.0, 0.08052432, 0, 0, Vector2(0.9825582, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 1.1995355, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_2e7cs"]
-curve = SubResource("Curve_lkxts")
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
 shader = ExtResource("7_146tp")
-shader_parameter/pixel_size = 1.5000000223518
-shader_parameter/bar_count = 228.0
-shader_parameter/bar_opacity = 0.2500000037253
+shader_parameter/pixel_size = 2.0000000298024
+shader_parameter/bar_count = 284.0
+shader_parameter/bar_opacity = 0.15000000223518
 shader_parameter/saturation = 1.0
 shader_parameter/lightness = 1.0000000149012
-shader_parameter/vignette = SubResource("CurveTexture_2e7cs")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lcieb"]
 shader = ExtResource("16_skbjf")
@@ -371,7 +363,7 @@ shape = SubResource("CircleShape2D_kk1ln")
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1797224265]
 blend_mode = 2
 texture = ExtResource("8_w72bd")
-texture_scale = 2.5
+texture_scale = 2.0
 
 [node name="Water_particles" type="CPUParticles2D" parent="." unique_id=712891308]
 unique_name_in_owner = true

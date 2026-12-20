@@ -42,7 +42,7 @@ mesh = SubResource("SphereMesh_uo68r")
 shape = SubResource("CircleShape2D_7iy36")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1319714514]
-blend_mode = 2
+energy = 0.5
 texture = SubResource("CompressedTexture2D_kxvoi")
 texture_scale = 0.25
 
