@@ -294,7 +294,7 @@ scale = Vector2(0.25, 0.25)
 texture = ExtResource("8_5dqy6")
 
 [node name="Shader" type="CanvasLayer" parent="." unique_id=1010118539]
-layer = 4
+layer = 208
 
 [node name="Control" type="Control" parent="Shader" unique_id=1106054528]
 texture_filter = 1

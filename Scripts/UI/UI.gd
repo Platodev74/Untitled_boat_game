@@ -3,11 +3,13 @@ extends CanvasLayer
 @onready var level_ui: Control = %Level_UI
 @onready var boost_bar: TextureProgressBar = %boost_bar
 @onready var boost_charge: TextureProgressBar = %boost_charge
-@onready var score: Label = $Level_UI/MarginContainer/score
+@onready var score: Label = %score
 @onready var boss_ui: Control = %Boss_UI
 @onready var boat: CharacterBody2D = %Boat
 @onready var score_text = score.text
 @onready var life: Label = %life
+@onready var time_bar: TextureProgressBar = %time_bar
+@onready var enemies_remaining: Label = %enemies_remaining
 
 @export var curve: Curve
 
@@ -26,6 +28,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	boost_bar.value = boat.movement_component.can_boost * 33.333
 	boost_charge.value = boat.can_boost_progress * 500
+	time_bar.value = Global.slowed_time
+	enemies_remaining.text = str(Global.current_enemy_count)
 	
 	if juice == true:
 		sample = move_toward(sample, 1.0,5 * delta)

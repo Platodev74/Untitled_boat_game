@@ -64,12 +64,13 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 		body.velocity *= Global.time_scale
 	
 	# MOVE FUNCTION
+	body.velocity *= float(Global.slow_possible)
 	body.move_and_slide()
 
 # Boost
 func apply_boost(_delta,faced:float) -> void:
 	if can_boost > 0 and is_boosting == false:
-		body.velocity = 1.5*Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000)
+		body.velocity = 1.5*Vector2(cos(body.rotation) * faced * 2000,sin(body.rotation) * faced * 2000) * Global.time_scale
 		await get_tree().process_frame
 		is_boosting = true
 		can_boost -= 1

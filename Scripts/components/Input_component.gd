@@ -20,9 +20,9 @@ func update() -> void:
 	right = Input.is_action_just_pressed("right")
 	left = Input.is_action_just_pressed("left")
 	
-	if boost_pressed:
+	if boost_pressed and Global.slow_possible:
 		Global.time_scale = 0.25
-	else:
+	if boost_released and Global.slow_possible:
 		Global.time_scale = 1.0
 	
 	if move_dir != 0 and body.submerge:
