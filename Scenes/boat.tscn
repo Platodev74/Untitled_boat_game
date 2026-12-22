@@ -15,6 +15,14 @@
 [ext_resource type="Texture2D" uid="uid://dg2th40dstdc4" path="res://Textures/light.png" id="8_w72bd"]
 [ext_resource type="Shader" uid="uid://cu0qiaabnoh8r" path="res://Shaders/new_shader.tres" id="16_skbjf"]
 
+[sub_resource type="Curve" id="Curve_lkxts"]
+_limits = [10.0, 20.0, 0.25, 1.0]
+_data = [Vector2(0.25, 10), 0.0, 1.260922, 0, 0, Vector2(1, 20), 49.340466, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_2e7cs"]
+curve = SubResource("Curve_lkxts")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_nt2xy"]
 shader = ExtResource("7_146tp")
 shader_parameter/pixel_size = 2.0000000298024
@@ -22,6 +30,9 @@ shader_parameter/bar_count = 284.0
 shader_parameter/bar_opacity = 0.15000000223518
 shader_parameter/saturation = 1.0
 shader_parameter/lightness = 1.0000000149012
+shader_parameter/curvature = 1.0
+shader_parameter/vignette = 20.0
+shader_parameter/vignette_curve = SubResource("CurveTexture_2e7cs")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lcieb"]
 shader = ExtResource("16_skbjf")
@@ -245,6 +256,7 @@ point_count = 2
 scale = Vector2(1.25, 1.25)
 collision_mask = 2
 script = ExtResource("1_2yvi6")
+vignette_curve = SubResource("Curve_lkxts")
 
 [node name="AnimationComponent" type="Node" parent="." unique_id=1340821198 node_paths=PackedStringArray("body", "sprite")]
 unique_name_in_owner = true
@@ -306,6 +318,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="shader_texture" type="ColorRect" parent="Shader/Control" unique_id=987348613]
+unique_name_in_owner = true
 material = SubResource("ShaderMaterial_nt2xy")
 layout_mode = 1
 anchors_preset = 15

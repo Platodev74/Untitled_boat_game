@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@export var vignette_curve: Curve
 
 @onready var input_component: InputComponent = $InputComponent
 @onready var movement_component: MovementComponent = $MovementComponent
@@ -8,7 +9,7 @@ extends CharacterBody2D
 @onready var animation_component: AnimationComponent = $AnimationComponent
 @onready var audio_component: AudioComponent = %AudioComponent
 @onready var health_component: HealthComponent = $HealthComponent
-
+@onready var shader_texture: ColorRect = %shader_texture
 @onready var Floater_1: Area2D = %Floater_1
 @onready var Floater_2: Area2D = %Floater_2
 @onready var Floater_3: Area2D = %Floater_3
@@ -33,10 +34,13 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	animation_component.animate_sprite(submerge,input_component.move_dir)
 	animation_component.particles(delta, movement_component.is_boosting)
+	
+	shader_texture.material.set_shader_parameter("vignette",
+	move_toward(shader_texture.material.get_shader_parameter("vignette"),vignette_curve.sample(Global.time_scale),100 * delta))
 
 func _physics_process(delta: float) -> void:
 	can_boost_progress = movement_component.second_custom_delta
-	input_component.update()
+	input_component.update(delta)
 	direction_component.read_direction()
 	movement_component.update(delta,input_component.boost_just_pressed, input_component.boost_pressed,input_component.boost_released,input_component.move_dir,input_component.last_dir)
 	target_component.move_camera(input_component.last_dir,delta)

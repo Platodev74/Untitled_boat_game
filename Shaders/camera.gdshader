@@ -6,8 +6,9 @@ uniform float bar_count: hint_range(50.0, 1000.0, 1);
 uniform float bar_opacity: hint_range(0.0, 1.0, 0.05);
 uniform float saturation: hint_range(0.0, 4.0, 0.05);
 uniform float lightness: hint_range(0.0, 4.0, 0.05);
-const float curvature = 0.9;
-uniform sampler2D vignette;
+uniform float curvature = 0.9;
+uniform float vignette: hint_range(2, 20, 1);
+uniform sampler2D vignette_curve;
 
 void vertex() {
 	//
@@ -41,10 +42,11 @@ void fragment() {
 		color.rgb = vec3(1.0);
 	}
 	*/
-	color.rgb = mix(color.rgb,vec3(0.0),pow(final_uv.x,20.0));
-	color.rgb = mix(color.rgb,vec3(0.0),pow(final_uv.y,20.0));
-	color.rgb = mix(color.rgb,vec3(0.0),pow(1.0-final_uv.x,20.0));
-	color.rgb = mix(color.rgb,vec3(0.0),pow(1.0-final_uv.y,20.0));
+	color.rgb = mix(color.rgb,vec3(0.0),pow(final_uv.x,vignette));
+	color.rgb = mix(color.rgb,vec3(0.0),pow(final_uv.y,vignette));
+	color.rgb = mix(color.rgb,vec3(0.0),pow(1.0-final_uv.x,vignette));
+	color.rgb = mix(color.rgb,vec3(0.0),pow(1.0-final_uv.y,vignette));
+	//color.rgb = mix(color.rgb,vec3(0.0),distance(vec2(0.5),final_uv) * vignette);
 	
 	COLOR = color;
 	

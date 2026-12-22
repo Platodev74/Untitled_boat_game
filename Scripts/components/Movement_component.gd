@@ -49,11 +49,11 @@ func update(delta: float,boost_just_pressed:bool,_boost_pressed:bool,boost_relea
 	body.velocity.y -= float(body.floater_3) * body.get_gravity().y * pow(abs(body.Floater_3.global_position.y/10),1) * delta * Global.time_scale
 	
 	# Rotate
-	body.rotate(-direction * rotate_factor * delta)
+	body.rotate(-direction * rotate_factor * delta * (1 - float(body.floater_3) / 2))
 	
 	# Amortiguate velocity
 	body.velocity.x += -sign(body.velocity.x) * abs(body.velocity.x) * linear_damp.x * Global.time_scale
-	body.velocity.y += (-sign(body.velocity.y) * abs(body.velocity.y) * linear_damp.y + 2 * float(body.floater_3) / Global.time_scale) * Global.time_scale
+	body.velocity.y += (-sign(body.velocity.y) * abs(body.velocity.y) * linear_damp.y * 1.5 + 2 * float(body.floater_3) / Global.time_scale) * Global.time_scale
 	body.velocity.x = sign(body.velocity.x) * clamp(abs(body.velocity.x), 0, 50000 * Global.time_scale)
 	body.velocity.y = sign(body.velocity.y) * clamp(abs(body.velocity.y), 0, 50000 * Global.time_scale)
 	

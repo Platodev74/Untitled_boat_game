@@ -91,6 +91,11 @@ size = Vector2(6767.03, 29811)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qq5gn"]
 size = Vector2(6747.03, 29811)
 
+[sub_resource type="Curve" id="Curve_no8kt"]
+_limits = [0.0, 99.0, 0.0, 50.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(19.306932, 51.16855), 2.6017506, 2.6017506, 0, 0, Vector2(50, 99), 0.0, 0.0, 0, 0]
+point_count = 3
+
 [sub_resource type="Curve" id="Curve_0pcbe"]
 _data = [Vector2(0, 0), 0.0, 8.575283, 0, 0, Vector2(0.3537736, 1), 0.0, 0.0, 0, 0, Vector2(0.6320755, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -6.550568, -0.056714505, 0, 0]
 point_count = 4
@@ -278,6 +283,7 @@ follow_viewport_enabled = true
 [node name="Spawner_manager" type="Node2D" parent="Light_affect" unique_id=662339983]
 unique_name_in_owner = true
 script = ExtResource("7_8hplx")
+spawn_curve = SubResource("Curve_no8kt")
 
 [node name="Spawner" parent="Light_affect/Spawner_manager" unique_id=812082599 groups=["spawner"] instance=ExtResource("8_ouqwd")]
 position = Vector2(-3182, -1209)

@@ -12,7 +12,7 @@ var last_dir:= 1.0
 var right:= true
 var left:= false
 
-func update() -> void:
+func update(delta: float) -> void:
 	move_dir = Input.get_axis("left","right")
 	boost_pressed = Input.is_action_pressed("boost")
 	boost_just_pressed = Input.is_action_just_pressed("boost")
@@ -22,8 +22,8 @@ func update() -> void:
 	
 	if boost_pressed and Global.slow_possible:
 		Global.time_scale = 0.25
-	if boost_released and Global.slow_possible:
-		Global.time_scale = 1.0
+	elif Global.slow_possible:
+		Global.time_scale = 1
 	
 	if move_dir != 0 and body.submerge:
 		last_dir = move_dir

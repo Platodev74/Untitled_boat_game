@@ -18,7 +18,7 @@ var world:= preload("res://Scenes/world.tscn")
 var slowed_time: float:
 	set(value):
 		slowed_time = value
-		if slowed_time >= 2:
+		if slowed_time >= 200:
 			slowed_time = 0
 			temporal_speed_up()
 var slow_possible: bool
